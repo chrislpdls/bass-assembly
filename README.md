@@ -4,20 +4,33 @@ A free bassline generator and step sequencer that runs in the browser. Pick a st
 
 No account, no tracking, nothing uploaded. Everything runs locally and your saved ideas stay in your browser.
 
+## What is new
+
+- November 2026: a user guide, page by page, at [bassassembly.app/docs/](https://bassassembly.app/docs/), also as a PDF to download
+- November 2026: it is said on the site: no AI. Each style has its own musical rules, and Generate picks the notes and the rhythm at random within them
+- November 2026: the metronome clicks high on the first beat of each bar and lower on the others
+- November 2026: the .wav format is written on the site: stereo, 44.1 kHz, 16 bit
+- November 2026: longer effects. Delay repeats go up to 100 %, with a soft limit so the echoes can not run away, and Reverb time up to 10 s
+- November 2026: On / Off keys on Delay and Reverb, to hear your line with or without them. The settings stay
+- November 2026: clearer names, and Info keys that explain Generate and Sound
+- November 2026: lock the sequence and change the style or the sound around it. Save an idea right under the steps: the page scrolls up to your saved ideas so you see where it went
+- November 2026: click the keyboard and the pads to hear the notes
+
 ## Features
 
-- Styles: Acid, EBM, Industrial, Rolling and Dark Wave, each with its own rhythm grid, density, note weights, accents, ties, velocity and gate ranges
+- Bassline styles: Acid, EBM, Industrial, Rolling and Dark Wave, each with its own rhythm grid, density, note weights, accents, ties, velocity and gate ranges
 - Eight scales, from minor pentatonic to harmonic minor
 - Generate a bassline (random settings and sequence), get a new pattern with the same settings and sound, or vary a few steps. Optionally repeat the first half with small variations
-- Locks: keep the rhythm, the notes, the style, the octave or the sound when you generate
+- Locks: keep the rhythm, the notes, the style, the octave or the sound when you generate. Lock sequence keeps the rhythm and the notes together
 - Undo and redo for the pattern: generate, step edits and the menus that change the steps (Cmd/Ctrl+Z, Shift+Cmd/Ctrl+Z)
 - Editable piano roll with accent, tie, velocity and gate for every step
-- Built-in synth: wave, filter, resonance, filter decay, drive, sub oscillator, glide, delay and reverb
-- Tap tempo and a metronome
+- Built-in synth: wave, filter, resonance, filter decay, drive, sub oscillator, glide, delay and reverb, with On / Off keys on the delay and the reverb
+- Tap tempo and a metronome, with a high click on the first beat of each bar
 - Swing and humanize (small random changes to timing, velocity and note length)
-- "Play it on your gear" panel: the note of each step on a piano keyboard and on a generic two row pad layout
-- Copy the pattern as text, or export it as a Standard MIDI File or a .wav loop (1, 2 or 4 bars)
+- "Play it on your gear" panel: the note of each step on a piano keyboard and on a generic two row pad layout. Click the keys and the pads to hear them
+- Copy the pattern as text, or export it as a Standard MIDI File or a .wav loop (1, 2 or 4 bars, stereo, 44.1 kHz, 16 bit)
 - Save the ideas you like, stored in the browser's local storage
+- A user guide on the site (docs/), with a PDF version
 
 ## Run it
 
@@ -86,6 +99,8 @@ Bass Assembly has one theme for now, ABS, and more are coming. If you know Figma
 ## Credits
 
 The design is inspired by hardware mixers and sequencers and by Dieter Rams's audio designs for Braun. The fonts are Geist, Geist Mono and Geist Pixel by Vercel.
+
+Thanks to all the testers for their feedback.
 
 ## License
 

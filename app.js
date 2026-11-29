@@ -375,18 +375,23 @@
     }
     setHTML($("stepsel"), h);
     // Two rows of 8 pads, plus Oct + and Oct -.
-    function pad(p) { return '<div class="' + padCls(p[1], k) + '" data-v="' + p[1] + '"><i></i>' + p[0] + "</div>"; }
-    $("pads").innerHTML = PADS_TOP.map(pad).join("") + PADS_BOT.map(pad).join("") +
-      '<div class="pd hw-pad oct up">Oct +</div><div class="pd hw-pad oct down">Oct −</div>';
+    function pad(p) {
+      var a = p[1] < 0 ? "" : ' role="button" tabindex="-1" aria-label="Pad ' + p[0] + (p[1] === 12 ? ", high" : "") + '"';
+      return '<div class="' + padCls(p[1], k) + '" data-v="' + p[1] + '"' + a + "><i></i>" + p[0] + "</div>";
+    }
+    setHTML($("pads"), PADS_TOP.map(pad).join("") + PADS_BOT.map(pad).join("") +
+      '<div class="pd hw-pad oct up" data-oct="1" role="button" tabindex="-1" aria-label="Pads octave up">Oct +</div>' +
+      '<div class="pd hw-pad oct down" data-oct="-1" role="button" tabindex="-1" aria-label="Pads octave down">Oct −</div>');
     // Keyboard: from the lowest C needed, at least two octaves.
     var kb = "", wi = 0, base = k.low * 12, top = base + Math.max(24, Math.ceil((k.high - base) / 12) * 12);
     for (var m = base; m <= top; m++) {
-      var pc = m % 12;
-      if (BLACK[pc]) kb += '<div class="' + keyCls(m, k) + '" data-m="' + m + '" style="--i:' + wi + '"><span><i></i></span></div>';
-      else { kb += '<div class="' + keyCls(m, k) + '" data-m="' + m + '" style="--i:' + wi + '"><span><i></i>' + (pc === 0 ? "C" + (Math.floor(m / 12) - 1) : "") + "</span></div>"; wi++; }
+      var pc = m % 12, open = '<div class="' + keyCls(m, k) + '" data-m="' + m + '" role="button" tabindex="-1" aria-label="' + noteName(m) + '" style="--i:' + wi + '"><span><i></i>';
+      if (BLACK[pc]) kb += open + "</span></div>";
+      else { kb += open + (pc === 0 ? "C" + (Math.floor(m / 12) - 1) : "") + "</span></div>"; wi++; }
     }
     $("kb").style.setProperty("--nw", wi);
-    $("kb").innerHTML = kb;
+    setHTML($("kb"), kb);
+    rove("kb"); rove("pads");
     kbReveal();
     kbFill(k);
   }
@@ -401,6 +406,34 @@
     Array.prototype.forEach.call($("kb").children, function (key) { key.className = keyCls(+key.dataset.m, k); });
     kbReveal();
     kbFill(k);
+  }
+  // Keyboard and pads: one Tab stop each, then the arrows. roveAt: the last key used.
+  var roveAt = {};
+  function roveKey(el) { var d = el.dataset; return d.m || d.v || "oct" + d.oct; }
+  function roveItems(id) { return Array.prototype.slice.call($(id).querySelectorAll("[role=button]")); }
+  function rove(id) {
+    var all = roveItems(id);
+    function first(test) { return all.filter(test)[0]; }
+    var stop = first(function (el) { return roveKey(el) === roveAt[id]; }) ||
+      first(function (el) { return el.classList.contains("sel"); }) || all[0];
+    all.forEach(function (el) { el.tabIndex = el === stop ? 0 : -1; });
+  }
+  // The next key in the direction of the arrow. Pads: the nearest one on screen.
+  function roveNext(id, el, key) {
+    var all = roveItems(id), i = all.indexOf(el);
+    if (key === "Home") return all[0];
+    if (key === "End") return all[all.length - 1];
+    if (id === "kb") return all[i + (key === "ArrowRight" || key === "ArrowUp" ? 1 : -1)];
+    var r = el.getBoundingClientRect(), best = null, min = Infinity;
+    var side = key === "ArrowLeft" || key === "ArrowRight", sign = key === "ArrowRight" || key === "ArrowDown" ? 1 : -1;
+    all.forEach(function (o) {
+      var q = o.getBoundingClientRect(), dx = q.left + q.width / 2 - r.left - r.width / 2, dy = q.top + q.height / 2 - r.top - r.height / 2;
+      var ahead = (side ? dx : dy) * sign, off = Math.abs(side ? dy : dx);
+      // Left and right stay on the same row.
+      if (ahead < 4 || (side && off > r.height / 2)) return;
+      if (ahead + off * 2 < min) { min = ahead + off * 2; best = o; }
+    });
+    return best;
   }
   // Scroll the selected key into view if the keyboard is too wide.
   function kbReveal() {
@@ -509,7 +542,8 @@
                 cut: num(d.cut, 200, 6000, 1500), q: num(d.q, 1, 20, 6), dec: num(d.dec, .05, .6, .22),
                 drive: num(d.drive, 0, 100, 0), sub: num(d.sub, 0, 100, 0), glide: num(d.glide, 10, 200, 50),
                 delay: num(d.delay, 0, 100, 15), dtime: DTIMES.indexOf(+d.dtime) >= 0 ? +d.dtime : .75,
-                dfb: num(d.dfb, 0, 85, 35), rev: num(d.rev, 0, 100, 10), rsize: num(d.rsize, .5, 4, 2) };
+                dfb: num(d.dfb, 0, 100, 35), rev: num(d.rev, 0, 100, 10), rsize: num(d.rsize, .5, 10, 2),
+                don: d.don !== false, ron: d.ron !== false };
     }
     return c;
   }
@@ -546,24 +580,47 @@
     var rate = ac.sampleRate, len = Math.floor(rate * sec), buf = ac.createBuffer(2, len, rate);
     for (var c = 0; c < 2; c++) {
       var d = buf.getChannelData(c);
-      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      for (var i = 0; i < len; i++) { var u = 1 - i / len; d[i] = (Math.random() * 2 - 1) * u * u * u; }
     }
     return buf;
   }
+  // Soft clip: unchanged up to the knee, then a smooth bend that never goes
+  // past 1. The input is halved first, so the curve covers -2 to 2.
+  var clipCurves = {};
+  function clipCurve(knee) {
+    if (clipCurves[knee]) return clipCurves[knee];
+    var c = clipCurves[knee] = new Float32Array(1025), room = 1 - knee;
+    for (var i = 0; i < 1025; i++) {
+      var x = (i / 512 - 1) * 2, a = Math.abs(x);
+      c[i] = Math.sign(x) * (a <= knee ? a : knee + room * Math.tanh((a - knee) / room));
+    }
+    return c;
+  }
+  function softClip(ac, knee) {
+    var half = ac.createGain(), clip = ac.createWaveShaper();
+    half.gain.value = .5; clip.curve = clipCurve(knee); half.connect(clip);
+    return { inp: half, out: clip };
+  }
   // Effects: dry, delay and reverb. Used by the player and the .wav export.
-  function wireBus(ac) {
+  // Offline (.wav): no output clip, wavBytes turns the loop down instead.
+  function wireBus(ac, offline) {
     var inp = ac.createGain(), dry = ac.createGain(), dl = ac.createDelay(2), fb = ac.createGain(), tone = ac.createBiquadFilter();
     var dsend = ac.createGain(), conv = ac.createConvolver(), rsend = ac.createGain(), master = ac.createGain();
+    // Soft clip in the echo loop, so long repeats can not run away, and at
+    // the output, so loud echoes bend instead of crackling.
+    var loopClip = softClip(ac, .6);
     tone.type = "lowpass"; tone.frequency.value = 2800; master.gain.value = .9;
     inp.connect(dry); dry.connect(master);
-    inp.connect(dsend); dsend.connect(dl); dl.connect(tone); tone.connect(fb); fb.connect(dl); tone.connect(master);
+    inp.connect(dsend); dsend.connect(dl); dl.connect(tone); tone.connect(loopClip.inp); loopClip.out.connect(fb); fb.connect(dl); tone.connect(master);
     inp.connect(rsend); rsend.connect(conv); conv.connect(master);
-    master.connect(ac.destination);
+    if (offline) master.connect(ac.destination);
+    else { var outClip = softClip(ac, .9); master.connect(outClip.inp); outClip.out.connect(ac.destination); }
     return { ctx: ac, inp: inp, dl: dl, fb: fb, dsend: dsend, conv: conv, rsend: rsend };
   }
   // Effect levels from the Sound settings.
   function fxLevels(sd) {
-    return { dsend: sd.dtime ? sd.delay / 100 * .7 : 0, fb: Math.min(.85, sd.dfb / 100), dtime: sd.dtime * 60 / S.bpm, rsend: sd.rev / 100 * .9 };
+    return { dsend: sd.don !== false && sd.dtime ? sd.delay / 100 * .7 : 0, fb: Math.min(.98, sd.dfb / 100), dtime: sd.dtime * 60 / S.bpm,
+             rsend: sd.ron !== false ? sd.rev / 100 * .9 : 0 };
   }
   function ensureBus() {
     if (bus && bus.ctx === ctx) return bus;
@@ -578,9 +635,10 @@
   function applyFx() {
     if (!bus || !S.snd) return;
     var fx = fxLevels(S.snd), t = ctx.currentTime;
-    // Delay Off: let the echoes fade out.
+    // Delay Off or switched off: let the echoes fade out.
     bus.dsend.gain.setTargetAtTime(fx.dsend, t, .03);
-    bus.fb.gain.setTargetAtTime(fx.fb, t, .03);
+    // Stopped or delay off: long repeats come down to 85 %, so the echoes die out.
+    bus.fb.gain.setTargetAtTime(playing && fx.dsend ? fx.fb : Math.min(.85, fx.fb), t, .03);
     if (fx.dtime) bus.dl.delayTime.setTargetAtTime(fx.dtime, t, .05);
     bus.rsend.gain.setTargetAtTime(fx.rsend, t, .03);
     if (Math.abs(S.snd.rsize - irSize) > .05) {
@@ -651,22 +709,27 @@
     var delay = Math.max(0, (t0 - ctx.currentTime) * 1000), r = run;
     setTimeout(function () { if (playing && r === run && i < S.n) { cur = i; mark(i); } }, delay);
   }
-  // Metronome: a click on every beat, higher on step 1. Not in the exports.
-  var metroOn = false;
+  // Metronome: tac on the first beat of each bar, tic on the others, like a
+  // DAW. A bar is 4 beats, also with 8 steps. Not in the exports.
+  var metroOn = false, metroStep = 0;
   function metroClick(t, accent) {
-    var o = ctx.createOscillator(), g = ctx.createGain();
-    // Triangle wave: the click cuts through the bass.
-    o.type = "triangle"; o.frequency.value = accent ? 1760 : 1320;
+    var o = ctx.createOscillator(), g = ctx.createGain(), len = accent ? .08 : .04;
+    // Triangle wave: the click cuts through the bass. The tic is an octave lower.
+    o.type = "triangle"; o.frequency.value = accent ? 2093 : 1047;
     g.gain.setValueAtTime(.0001, t);
-    g.gain.exponentialRampToValueAtTime(accent ? .8 : .55, t + .002);
-    g.gain.exponentialRampToValueAtTime(.0001, t + .07);
+    g.gain.exponentialRampToValueAtTime(accent ? .8 : .35, t + .002);
+    g.gain.exponentialRampToValueAtTime(.0001, t + len);
     o.connect(g); g.connect(ctx.destination);
-    o.start(t); o.stop(t + .08);
+    o.start(t); o.stop(t + len + .01);
   }
   function tick() {
     var dur = 60 / S.bpm / 4;
     while (nextT < ctx.currentTime + .15) {
-      if (metroOn && pos % 4 === 0) metroClick(nextT, pos === 0);
+      // The loop start is a bar start (16 steps) or a bar or half bar (8 steps).
+      // Anything else: the loop restarted mid-bar, so the bar restarts with it.
+      if (pos === 0 && (S.n === 16 || metroStep % 8)) metroStep = 0;
+      if (metroOn && metroStep % 4 === 0) metroClick(nextT, metroStep % 16 === 0);
+      metroStep = (metroStep + 1) % 16;
       schedule(pos, nextT + swingOf(pos, dur), dur);
       nextT += dur; pos = (pos + 1) % S.n;
     }
@@ -699,16 +762,38 @@
       var p = silence.play(); if (p && p.catch) p.catch(function () {});
     } catch (e) {}
   }
-  function play() {
+  // Start the audio. Needs a click or a tap. False when the browser blocks it.
+  function wake() {
     unmuteIOS();
     try {
       if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
       if (ctx.state === "suspended") ctx.resume();
-    } catch (e) { status("Sound is blocked in this browser. The notes can still be copied."); return; }
-    playing = true; run++; pos = 0; nextT = ctx.currentTime + .08; live.voice = null;
+    } catch (e) { status("Sound is blocked in this browser. The notes can still be copied."); return false; }
+    return true;
+  }
+  // Play one note on its own, with the Sound settings. A new note cuts the last one.
+  var HEAR = .4, heard = null, heardTimer = 0;
+  function hear(m, acc, vel) {
+    if (!wake()) return;
+    ensureBus();
+    var t = ctx.currentTime + .01;
+    if (heard && heard.end > t) endVoice(heard.v, t);
+    heard = { v: startVoice({ ac: ctx, out: bus.inp }, m, t, acc, vel), end: t + HEAR };
+    // endVoice cancels what is planned: plan the end only once.
+    heard.v.g.gain.setTargetAtTime(.0001, t + HEAR, .015);
+    heard.v.o.stop(t + HEAR + .15); heard.v.o2.stop(t + HEAR + .15);
+    // iOS: pause the silent loop once the echoes are gone.
+    clearTimeout(heardTimer);
+    heardTimer = setTimeout(function () { if (silence && !playing) silence.pause(); }, 6000);
+  }
+  // Hear a step, only when stopped: the loop already plays it.
+  function hearStep(i) { var s = S.steps[i]; if (!playing && s.on) hear(s.m, s.acc, velOf(s)); }
+  function play() {
+    if (!wake()) return;
+    playing = true; run++; pos = 0; metroStep = 0; nextT = ctx.currentTime + .08; live.voice = null;
     timer = setInterval(tick, 25); tick();
     updatePlay();
-    ensureBus(); scopeStart();
+    ensureBus(); applyFx(); scopeStart();
   }
   function stop() {
     if (silence) silence.pause();
@@ -716,6 +801,7 @@
     if (live.voice && ctx) { endVoice(live.voice, ctx.currentTime); live.voice = null; }
     cur = -1; mark(-1);
     updatePlay();
+    applyFx();
     scopeStop();
   }
 
@@ -799,7 +885,8 @@
 
   function readSound() {
     S.snd = { wave: getR("wave"), cut: +$("cut").value, q: +$("q").value, dec: +$("dec").value / 100, drive: +$("drive").value, sub: +$("sub").value, glide: +$("glide").value,
-              delay: +$("delay").value, dtime: DTIMES[+$("dtime").value], dfb: +$("dfb").value, rev: +$("rev").value, rsize: +$("rsize").value / 10 };
+              delay: +$("delay").value, dtime: DTIMES[+$("dtime").value], dfb: +$("dfb").value, rev: +$("rev").value, rsize: +$("rsize").value / 10,
+              don: fxOn("delay"), ron: fxOn("reverb") };
     knobValue("cut", S.snd.cut + " Hz"); knobValue("q", String(S.snd.q)); knobValue("dec", Math.round(S.snd.dec * 1000) + " ms");
     knobValue("drive", S.snd.drive + "%"); knobValue("sub", S.snd.sub + "%"); knobValue("glide", S.snd.glide + " ms");
     knobValue("delay", S.snd.delay + "%"); knobValue("dtime", DTIME_LABELS[+$("dtime").value], DTIME_SPOKEN[+$("dtime").value]);
@@ -812,11 +899,25 @@
   function setSound(sd) {
     setR("wave", sd.wave); $("cut").value = sd.cut; $("q").value = sd.q; $("dec").value = Math.round(sd.dec * 100);
     $("drive").value = sd.drive; $("sub").value = sd.sub; $("glide").value = sd.glide;
+    // On / Off: kept when the sound comes from a style (Generate).
+    if (sd.don !== undefined) fxSet("delay", sd.don);
+    if (sd.ron !== undefined) fxSet("reverb", sd.ron);
     $("delay").value = sd.delay; $("dtime").value = DTIMES.indexOf(sd.dtime) >= 0 ? DTIMES.indexOf(sd.dtime) : DTIMES.indexOf(.75); $("dfb").value = sd.dfb; $("rev").value = sd.rev; $("rsize").value = Math.round(sd.rsize * 10);
     readSound();
   }
   function styleSound(st) { return { wave: st.wave, cut: st.cut, q: st.q, dec: st.dec, drive: st.drive, sub: st.sub, glide: st.glide, delay: st.delay, dtime: st.dtime, dfb: st.dfb, rev: st.rev, rsize: st.rsize }; }
   ["wave", "cut", "q", "dec", "drive", "sub", "glide", "delay", "dtime", "dfb", "rev", "rsize"].forEach(function (id) { $(id).addEventListener("input", readSound); });
+  // On / Off keys of Delay and Reverb: hear with or without, the settings stay.
+  function fxOn(fx) { return $(fx + "on").getAttribute("aria-pressed") !== "false"; }
+  function fxSet(fx, on) {
+    var b = $(fx + "on");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.querySelector(".fxstate").textContent = on ? "On" : "Off";
+    b.closest(".kgroup").classList.toggle("fxoff", !on);
+  }
+  ["delay", "reverb"].forEach(function (fx) {
+    $(fx + "on").addEventListener("click", undoable("Switch the " + fx, function () { fxSet(fx, !fxOn(fx)); readSound(); }));
+  });
 
   /* ---------- Knobs ----------
      A range input under a drawn dial, so the keyboard and screen readers work.
@@ -943,7 +1044,8 @@
   // Style and Wave selectors: a click turns to the next notch.
   Array.prototype.forEach.call(document.querySelectorAll(".selknob"), function (sel) {
     sel.querySelector(".sk").addEventListener("click", function () {
-      var inputs = sel.querySelectorAll("input"), i = Array.prototype.indexOf.call(inputs, sel.querySelector("input:checked"));
+      var inputs = sel.querySelectorAll("input"); if (inputs[0].disabled) return; // locked
+      var i = Array.prototype.indexOf.call(inputs, sel.querySelector("input:checked"));
       var next = inputs[(i + 1) % inputs.length];
       next.focus({ preventScroll: true });
       next.checked = true;
@@ -1059,18 +1161,33 @@
     markChanged(before); render(); status("A few steps changed.");
   }));
   $("clr").addEventListener("click", undoable("Clear", function () {
+    if (bothLocked()) { status("The sequence is locked: unlock it to clear the steps."); return; }
     S.steps = blank(); changed = []; render(); status("Sequence cleared.");
   }));
   // Lock keys. Style and Sound have two keys each, always in sync.
   var LOCK_KEYS = { rhythm: ["lock-rhythm"], notes: ["lock-notes"], sound: ["lock-sound", "soundlock"], style: ["lock-style", "stylelock"], oct: ["octlock"] };
+  var styleInputs = $("style").querySelectorAll("input");
+  function showLocks() {
+    function press(id, on) { $(id).setAttribute("aria-pressed", on ? "true" : "false"); }
+    Object.keys(LOCK_KEYS).forEach(function (k) { LOCK_KEYS[k].forEach(function (id) { press(id, LOCK[k]); }); });
+    // Lock sequence: on when the rhythm and the notes are both locked.
+    press("lock-seq", bothLocked());
+    $("clr").setAttribute("aria-disabled", bothLocked() ? "true" : "false");
+    // A locked style cannot be changed by hand either.
+    $("style").classList.toggle("locked", LOCK.style);
+    Array.prototype.forEach.call(styleInputs, function (i) { i.disabled = LOCK.style; });
+  }
   Object.keys(LOCK_KEYS).forEach(function (k) {
     LOCK_KEYS[k].forEach(function (id) {
-      $(id).addEventListener("click", function () {
-        LOCK[k] = !LOCK[k];
-        LOCK_KEYS[k].forEach(function (o) { $(o).setAttribute("aria-pressed", LOCK[k] ? "true" : "false"); });
-      });
+      $(id).addEventListener("click", function () { LOCK[k] = !LOCK[k]; showLocks(); });
     });
   });
+  $("lock-seq").addEventListener("click", function () {
+    LOCK.rhythm = LOCK.notes = !bothLocked();
+    showLocks();
+  });
+  $("style").addEventListener("click", function () { if (LOCK.style) status("The style is locked: unlock it to change it."); });
+  showLocks();
 
   // Tap tempo: average of the last 5 taps. A 2 second pause starts over.
   var taps = [];
@@ -1099,12 +1216,42 @@
   Array.prototype.forEach.call(document.querySelectorAll("button.play"), function (b) {
     b.addEventListener("click", function () { if (playing) stop(); else play(); });
   });
-  $("keep").addEventListener("click", function () {
+  function saveIdea() {
     readControls();
     var label = STYLES[S.style].label + ", " + NAMES[S.root] + " " + SCALES[S.scale].label.toLowerCase() + ", " + S.n + " steps, " + S.bpm + " bpm";
     saved.unshift({ label: label, state: stateNow() });
-    // Open the list so people see where the idea went.
-    saved = saved.slice(0, 30); persist(); savedList(true); $("ideas").open = true; status("Idea saved.");
+    saved = saved.slice(0, 30); persist(); savedList(true); status("Idea saved.");
+  }
+  // Open the list so people see where the idea went.
+  $("keep").addEventListener("click", function () { saveIdea(); $("ideas").open = true; });
+  // Under the steps the list is out of sight: scroll up to it, then flash the
+  // new idea once it is on screen. The key also says it is saved.
+  var keepTimer = 0;
+  function showNewIdea() {
+    var item = $("ideas").querySelector(".item.new"), done = false;
+    if (!item) return;
+    var r = item.getBoundingClientRect();
+    if (r.top >= 0 && r.bottom <= window.innerHeight) return; // already in view: the flash is seen
+    item.classList.remove("new"); // flash on arrival, not during the scroll
+    function arrive() {
+      if (done) return;
+      done = true;
+      window.removeEventListener("scrollend", arrive);
+      void item.offsetWidth; item.classList.add("new");
+    }
+    window.addEventListener("scrollend", arrive);
+    setTimeout(arrive, 900); // browsers without scrollend, or no scroll needed
+    item.scrollIntoView({ block: "center" });
+  }
+  $("keepseq").addEventListener("click", function () {
+    var b = this;
+    saveIdea();
+    $("ideas").open = true;
+    showNewIdea();
+    if (!b.style.minWidth) b.style.minWidth = b.offsetWidth + "px"; // same width with the short text
+    b.textContent = "Idea saved";
+    clearTimeout(keepTimer);
+    keepTimer = setTimeout(function () { b.textContent = "Save this idea"; b.style.minWidth = ""; }, 1800);
   });
 
   /* ---------- Undo / Redo ----------
@@ -1307,7 +1454,7 @@
     if (fx.dsend) tail = Math.max(tail, fx.dtime * (fx.fb > .001 ? Math.log(.001) / Math.log(fx.fb) : 1));
     var warm = Math.max(1, Math.ceil(Math.min(20, tail + .3) / loop));
     var from = Math.round(warm * loop * WAV_RATE), len = Math.round(loop * WAV_RATE);
-    var ac = new OAC(2, from + len + WAV_FADE, WAV_RATE), b = wireBus(ac);
+    var ac = new OAC(2, from + len + WAV_FADE, WAV_RATE), b = wireBus(ac, true);
     b.dsend.gain.value = fx.dsend; b.fb.gain.value = fx.fb; b.rsend.gain.value = fx.rsend;
     if (fx.dtime) b.dl.delayTime.value = fx.dtime;
     if (fx.rsend) b.conv.buffer = makeIR(ac, sd.rsize);
@@ -1361,7 +1508,7 @@
     try { p = renderWav(+$("midibars").value); } catch (e) { p = Promise.reject(e); }
     p.then(function (bytes) {
       busy(false);
-      status(offerFile(bytes, "audio/wav", name) ? "Audio exported: " + name : "Export is not possible in this browser. Try another one.");
+      status(offerFile(bytes, "audio/wav", name) ? "Audio exported: " + name + " (stereo, 44.1 kHz, 16 bit)" : "Export is not possible in this browser. Try another one.");
     }, function () {
       busy(false);
       status("Audio export is not possible in this browser. The MIDI export still works.");
@@ -1548,9 +1695,37 @@
   });
   $("stepsel").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b || b.dataset.sel == null) return;
-    selStep = +b.dataset.sel; kbRender();
+    selStep = +b.dataset.sel; kbRender(); hearStep(selStep);
     // Phones: show the page that holds the picked step.
     if (seqPaged() && Math.floor(selStep / 8) !== seqPage) { seqPage = Math.floor(selStep / 8); gridView(); }
+  });
+  // Keyboard and pads: a click plays the note. The steps do not change.
+  $("kb").addEventListener("click", function (e) {
+    var key = e.target.closest("[data-m]"); if (key) hear(+key.dataset.m);
+  });
+  // Oct + and Oct - move the pads, like on a controller.
+  var padOct = 0;
+  $("pads").addEventListener("click", function (e) {
+    var p = e.target.closest(".pd"); if (!p) return;
+    if (p.dataset.oct) {
+      padOct = Math.max(-1, Math.min(3, padOct + +p.dataset.oct));
+      var r = p.getBoundingClientRect(), txt = (padOct > 0 ? "+" : padOct < 0 ? "\u2212" : "") + Math.abs(padOct);
+      flashTip("Oct " + txt, r.left + r.width / 2, r.top + 30);
+      status("Pads octave " + txt + ".");
+    } else if (+p.dataset.v >= 0) hear((kbInfo().low + padOct) * 12 + +p.dataset.v);
+  });
+  ["kb", "pads"].forEach(function (id) {
+    $(id).addEventListener("focusin", function (e) {
+      var el = e.target.closest("[role=button]"); if (el) { roveAt[id] = roveKey(el); rove(id); }
+    });
+    $(id).addEventListener("keydown", function (e) {
+      var el = e.target.closest("[role=button]");
+      if (!el || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) el.click(); return; }
+      if (!/^(Arrow(Left|Right|Up|Down)|Home|End)$/.test(e.key)) return;
+      e.preventDefault();
+      var to = roveNext(id, el, e.key); if (to) to.focus();
+    });
   });
   $("saved").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;

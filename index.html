@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src blob:; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bass Assembly | Free Bassline Generator and Step Sequencer</title>
-<meta name="description" content="Bass Assembly is a free bassline generator and step sequencer. Create acid, EBM, industrial and dark wave basslines, listen in your browser and export MIDI.">
+<meta name="description" content="Bass Assembly is a free bassline generator and step sequencer, with no AI. Create acid, EBM, industrial and dark wave basslines in your browser and export MIDI.">
 <meta name="theme-color" content="#dedad9">
 <link rel="canonical" href="https://bassassembly.app/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,16 +14,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bass Assembly">
 <meta property="og:title" content="Bass Assembly | Free Bassline Generator and Step Sequencer">
-<meta property="og:description" content="Bass Assembly is a free bassline generator and step sequencer. Create acid, EBM, industrial and dark wave basslines, listen in your browser and export MIDI.">
+<meta property="og:description" content="Bass Assembly is a free bassline generator and step sequencer, with no AI. Create acid, EBM, industrial and dark wave basslines in your browser and export MIDI.">
 <meta property="og:url" content="https://bassassembly.app/">
-<meta property="og:image" content="https://bassassembly.app/og.png?v=2">
+<meta property="og:image" content="https://bassassembly.app/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Bass Assembly, a bassline generator and step sequencer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bass Assembly | Free Bassline Generator and Step Sequencer">
-<meta name="twitter:description" content="Bass Assembly is a free bassline generator and step sequencer. Create acid, EBM, industrial and dark wave basslines, listen in your browser and export MIDI.">
-<meta name="twitter:image" content="https://bassassembly.app/og.png?v=2">
+<meta name="twitter:description" content="Bass Assembly is a free bassline generator and step sequencer, with no AI. Create acid, EBM, industrial and dark wave basslines in your browser and export MIDI.">
+<meta name="twitter:image" content="https://bassassembly.app/og.png?v=3">
 <link rel="preload" href="fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-mono-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -33,7 +33,7 @@
   "@type": "WebApplication",
   "name": "Bass Assembly",
   "url": "https://bassassembly.app/",
-  "description": "Free bassline generator and step sequencer. Create acid, EBM, industrial and dark wave basslines, listen to them in the browser and export MIDI.",
+  "description": "Free bassline generator and step sequencer, with no AI. Create acid, EBM, industrial and dark wave basslines, listen to them in the browser and export MIDI.",
   "applicationCategory": "MusicApplication",
   "operatingSystem": "Any",
   "browserRequirements": "Requires a modern browser with Web Audio",
@@ -67,6 +67,14 @@
     },
     {
       "@type": "Question",
+      "name": "Is Bass Assembly an AI bassline generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There is no AI and no trained model. Each style has its own rules: how likely each step is to play, which notes of the scale come more often, how often accents and slides appear. Generate bassline picks a new line at random within those rules, in your browser."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "How do I make an acid bassline?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -78,7 +86,7 @@
       "name": "How do the locks work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Each lock tells Generate bassline what to keep. Rhythm keeps which steps play, the accents, ties, velocity, gate, tempo, swing, step count and Half loop. Notes keeps the note, scale, octave and pitches. Sound keeps the Sound panel settings, and Style keeps the style. The padlock next to Octave keeps only the octave. Lock the rhythm you like and generate again to hear new notes on it, or lock the notes and try new rhythms."
+        "text": "Each lock tells Generate bassline what to keep. Rhythm keeps which steps play, the accents, ties, velocity, gate, tempo, swing, step count and Half loop. Notes keeps the note, scale, octave and pitches. Sound keeps the Sound panel settings, and Style keeps the style. The padlock next to Octave keeps only the octave. Lock the rhythm you like and generate again to hear new notes on it, or lock the notes and try new rhythms. Rhythm and Notes together keep the whole sequence: Lock sequence, under the steps, locks both, so you can change the style or the sound."
       }
     },
     {
@@ -86,7 +94,7 @@
       "name": "Can I export the bassline as a MIDI file?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Export 1, 2 or 4 bars as a .mid file and drag it into your DAW, or load it into any hardware or software sequencer that reads MIDI files. Swing and humanize are included in the export."
+        "text": "Yes. Export 1, 2 or 4 bars as a .mid file and drag it into your DAW, or load it into any hardware or software sequencer that reads MIDI files. Swing and humanize are included in the export. You can also export the demo sound as a .wav loop: stereo, 44.1 kHz, 16 bit."
       }
     },
     {
@@ -165,14 +173,14 @@
   <div class="thanks" id="thanks" role="status" hidden><svg class="ico cup" aria-hidden="true" focusable="false" width="18" height="13.5" viewBox="0 0 12 9"><path fill="currentColor" d="M2.25 0H3V0.75H2.25V0ZM4.5 0H5.25V0.75H4.5V0ZM6.75 0H7.5V0.75H6.75V0ZM1.5 0.75H2.25V1.5H1.5V0.75ZM3.75 0.75H4.5V1.5H3.75V0.75ZM6 0.75H6.75V1.5H6V0.75ZM1.5 1.5H2.25V2.25H1.5V1.5ZM3.75 1.5H4.5V2.25H3.75V1.5ZM6 1.5H6.75V2.25H6V1.5ZM2.25 2.25H3V3H2.25V2.25ZM4.5 2.25H5.25V3H4.5V2.25ZM6.75 2.25H7.5V3H6.75V2.25ZM0.75 3.75H8.25V4.5H0.75V3.75ZM0.75 4.5H10.5V5.25H0.75V4.5ZM0.75 5.25H8.25V6H0.75V5.25ZM9.75 5.25H11.25V6H9.75V5.25ZM0.75 6H8.25V6.75H0.75V6ZM9.75 6H11.25V6.75H9.75V6ZM0.75 6.75H10.5V7.5H0.75V6.75ZM1.5 7.5H7.5V8.25H1.5V7.5ZM2.25 8.25H6.75V9H2.25V8.25Z"/></svg><p></p><button type="button" id="thanks-close" aria-label="Close the message">×</button></div>
   <header>
       <div class="top">
-        <!-- Top row: Theme switch on the left, keys on the right. Docs is greyed for now. -->
+        <!-- Top row: Theme switch on the left, keys on the right. -->
         <div class="hrow">
         <!-- Theme switch: only ABS exists for now, so it is a label, not a control. -->
         <div class="theme"><span class="sr">Theme: ABS. More themes are coming soon.</span><span class="tl" aria-hidden="true">Theme</span><svg aria-hidden="true" focusable="false" width="23" height="30" viewBox="0 0 23 30" fill="none"><path d="M0 14.975h8.375M8.375 6.6v16.75M8 6.975h8M8 22.975h8" stroke="currentColor" stroke-width=".75"/><circle class="on" cx="20" cy="7" r="2.5"/><circle cx="20" cy="23" r="2.125" stroke="currentColor" stroke-width=".75"/></svg><span class="tn" aria-hidden="true"><span class="on">ABS</span><span>Coming soon</span></span><div class="info themeinfo"><button class="infotag" type="button" aria-expanded="false" aria-controls="info-theme" aria-describedby="info-theme-text" aria-label="Info: design a theme">i</button><div class="bubble" id="info-theme" hidden><p id="info-theme-text">If you know Figma and want to design a theme, write to <a href="mailto:hello@bassassembly.app">hello@bassassembly.app</a>. I will send you the Figma file. Make the theme you like: the ones I choose go on the site, with your name in the credits.</p></div></div></div>
         <div class="acts">
           <a class="key" href="#about">About</a>
           <a class="key" href="https://github.com/chrislpdls/bass-assembly" rel="noopener" title="Source code on GitHub"><span class="sr">Source code on GitHub</span><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
-          <span class="key" role="link" aria-disabled="true" title="Docs are coming soon"><span class="dot" aria-hidden="true"></span>Docs <span aria-hidden="true">↗</span><span class="sr"> (coming soon)</span></span>
+          <a class="key" href="docs/index.html" target="_blank" rel="noopener" title="User guide, in a new tab"><span class="dot" aria-hidden="true"></span>Docs <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
         </div>
         </div>
         <div class="brand">
@@ -184,7 +192,7 @@
         <span class="tag beta">Beta</span>
         </div>
       </div>
-      <p class="sub">A free, open source bassline generator for ideas, with a step sequencer. It writes the notes, your synth makes the sound: the sound here is just a demo. Create acid, EBM, industrial and dark wave basslines, edit every step and export MIDI and .wav audio. <a href="https://github.com/chrislpdls/bass-assembly" rel="noopener">Source code on GitHub</a></p>
+      <p class="sub">A free, open source bassline generator for ideas, with a step sequencer and no AI: it picks the notes and the rhythm at random, within musical rules. Your synth makes the sound, the one here is just a demo. Create acid, EBM, industrial and dark wave basslines, edit every step and export MIDI and .wav audio. <a href="https://github.com/chrislpdls/bass-assembly" rel="noopener">Source code on GitHub</a></p>
       <!-- Phones: one short line instead of the paragraph. -->
       <p class="tagline">Bass Assembly is a free, open source bassline generator and step sequencer for acid, EBM, industrial and dark wave.</p>
       <p class="devnote">Works on phones, best on a tablet or a computer.</p>
@@ -201,8 +209,9 @@
   <main>
 
   <section class="panel gen" id="generate" aria-label="Settings">
-    <div class="titlerow">
+    <div class="titlerow infotitle">
       <h2>Generate bassline</h2>
+      <div class="info down"><button class="infotag" type="button" aria-expanded="false" aria-controls="info-gen" aria-describedby="info-gen-text info-gen-ai" aria-label="Info: Generate bassline">Info</button><div class="bubble" id="info-gen" hidden><p id="info-gen-text">Press Generate bassline to get a new bassline. It picks a style, writes the notes and the rhythm, and sets the tempo and the demo sound. Anything you lock stays the same.</p><p id="info-gen-ai">No AI: the notes and the rhythm are picked at random, within the rules of each style.</p><a class="docs" href="docs/index.html#generate" target="_blank" rel="noopener">See the docs <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></div></div>
     </div>
     <!-- The two main keys. -->
     <div class="mainkeys">
@@ -227,7 +236,7 @@
             <label class="sopt"><input type="radio" name="style" value="roll"><i aria-hidden="true"></i>Rolling</label>
             <label class="sopt"><input type="radio" name="style" value="dark"><i aria-hidden="true"></i>Dark Wave</label>
           </div>
-          <span class="sname" id="style-l" translate="no">Style</span>
+          <span class="sname" id="style-l" translate="no">Bassline style</span>
           <button class="key key-lock" id="stylelock" type="button" aria-pressed="false" aria-label="Lock the style" title="Lock the style: Generate bassline keeps it"><svg class="padlock" aria-hidden="true" focusable="false" viewBox="0 0 9 12" width="9" height="12" fill="none" stroke="currentColor" stroke-width="1.125"><rect x=".5625" y="5.8125" width="7.875" height="5.625"/><path class="open" d="M2.25 3.525v-1.5c0-2.7 4.5-2.7 4.5 0v1.5" stroke-linecap="square"/><path class="shut" d="M2.25 5.25V3.335c0-3.447 4.5-3.447 4.5 0V5.25" stroke-linecap="square"/></svg></button>
         </div>
         <div class="settings">
@@ -289,7 +298,7 @@
                 <span class="tklbl" aria-hidden="true" translate="no">Tap</span>
               </div>
               <div class="tk">
-                <button class="key key-tk" id="metro" type="button" aria-pressed="false" aria-label="Metronome" title="Metronome: a click on every beat while playing"><span class="dot" aria-hidden="true"></span><svg aria-hidden="true" focusable="false" width="16" height="18" viewBox="0 0 16 18" fill="none"><path d="M5.5 1.5h5L14 16.5H2L5.5 1.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 13l4-9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="13" r="1.2" fill="currentColor"/></svg></button>
+                <button class="key key-tk" id="metro" type="button" aria-pressed="false" aria-label="Metronome" title="Metronome while playing: a high click on the first beat of each bar, a lower one on the others"><span class="dot" aria-hidden="true"></span><svg aria-hidden="true" focusable="false" width="16" height="18" viewBox="0 0 16 18" fill="none"><path d="M5.5 1.5h5L14 16.5H2L5.5 1.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 13l4-9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="13" r="1.2" fill="currentColor"/></svg></button>
                 <span class="tklbl" aria-hidden="true" translate="no">Metronome</span>
               </div>
             </div>
@@ -326,12 +335,16 @@
           </div>
         </div>
         <div class="group" role="group" aria-labelledby="g-lock">
-          <span class="tag" id="g-lock">Lock</span>
+          <span class="taglock"><span class="tag" id="g-lock">Lock on generate</span><svg class="padlock" aria-hidden="true" focusable="false" viewBox="0 0 9 12" width="6.75" height="9" fill="none" stroke="currentColor" stroke-width="1.125"><rect x=".5625" y="5.8125" width="7.875" height="5.625"/><path class="open" d="M2.25 3.525v-1.5c0-2.7 4.5-2.7 4.5 0v1.5" stroke-linecap="square"/><path class="shut" d="M2.25 5.25V3.335c0-3.447 4.5-3.447 4.5 0V5.25" stroke-linecap="square"/></svg></span>
           <div class="row locks">
-            <button class="key" id="lock-rhythm" type="button" aria-pressed="false" title="Lock the rhythm: which steps play, accents, ties, velocity, gate, tempo, swing, step count and Half loop"><span class="dot" aria-hidden="true"></span>Rhythm</button>
-            <button class="key" id="lock-notes" type="button" aria-pressed="false" title="Lock the notes: note, scale, octave and pitches"><span class="dot" aria-hidden="true"></span>Notes</button>
-            <button class="key" id="lock-sound" type="button" aria-pressed="false" title="Lock the sound: Generate keeps the Sound panel settings"><span class="dot" aria-hidden="true"></span>Sound</button>
-            <button class="key" id="lock-style" type="button" aria-pressed="false" title="Lock the style: Generate bassline keeps it"><span class="dot" aria-hidden="true"></span>Style</button>
+            <!-- Rhythm + Notes: the lines under the keys join them. -->
+            <div class="pair">
+              <button class="key lockkey" id="lock-rhythm" type="button" aria-pressed="false" title="Lock the rhythm: which steps play, accents, ties, velocity, gate, tempo, swing, step count and Half loop"><svg class="padlock" aria-hidden="true" focusable="false" viewBox="0 0 9 12" width="6.75" height="9" fill="none" stroke="currentColor" stroke-width="1.125"><rect x=".5625" y="5.8125" width="7.875" height="5.625"/><path class="open" d="M2.25 3.525v-1.5c0-2.7 4.5-2.7 4.5 0v1.5" stroke-linecap="square"/><path class="shut" d="M2.25 5.25V3.335c0-3.447 4.5-3.447 4.5 0V5.25" stroke-linecap="square"/></svg>Rhythm</button>
+              <button class="key lockkey" id="lock-notes" type="button" aria-pressed="false" title="Lock the notes: note, scale, octave and pitches"><svg class="padlock" aria-hidden="true" focusable="false" viewBox="0 0 9 12" width="6.75" height="9" fill="none" stroke="currentColor" stroke-width="1.125"><rect x=".5625" y="5.8125" width="7.875" height="5.625"/><path class="open" d="M2.25 3.525v-1.5c0-2.7 4.5-2.7 4.5 0v1.5" stroke-linecap="square"/><path class="shut" d="M2.25 5.25V3.335c0-3.447 4.5-3.447 4.5 0V5.25" stroke-linecap="square"/></svg>Notes</button>
+              <span class="whole">Rhythm + Notes = whole sequence</span>
+            </div>
+            <button class="key lockkey" id="lock-sound" type="button" aria-pressed="false" title="Lock the sound: Generate keeps the Sound panel settings"><svg class="padlock" aria-hidden="true" focusable="false" viewBox="0 0 9 12" width="6.75" height="9" fill="none" stroke="currentColor" stroke-width="1.125"><rect x=".5625" y="5.8125" width="7.875" height="5.625"/><path class="open" d="M2.25 3.525v-1.5c0-2.7 4.5-2.7 4.5 0v1.5" stroke-linecap="square"/><path class="shut" d="M2.25 5.25V3.335c0-3.447 4.5-3.447 4.5 0V5.25" stroke-linecap="square"/></svg>Sound</button>
+            <button class="key lockkey" id="lock-style" type="button" aria-pressed="false" title="Lock the style: Generate bassline keeps it"><svg class="padlock" aria-hidden="true" focusable="false" viewBox="0 0 9 12" width="6.75" height="9" fill="none" stroke="currentColor" stroke-width="1.125"><rect x=".5625" y="5.8125" width="7.875" height="5.625"/><path class="open" d="M2.25 3.525v-1.5c0-2.7 4.5-2.7 4.5 0v1.5" stroke-linecap="square"/><path class="shut" d="M2.25 5.25V3.335c0-3.447 4.5-3.447 4.5 0V5.25" stroke-linecap="square"/></svg>Style</button>
           </div>
         </div>
       </div>
@@ -358,8 +371,9 @@
   </section>
 
   <section class="panel snd" id="sound" aria-label="Sound">
-    <div class="titlerow">
+    <div class="titlerow infotitle">
       <h2>Sound for demo</h2>
+      <div class="info down"><button class="infotag" type="button" aria-expanded="false" aria-controls="info-snd" aria-describedby="info-snd-text" aria-label="Info: Sound for demo">Info</button><div class="bubble" id="info-snd" hidden><p id="info-snd-text">A demo sound to hear your bassline: your synth makes the real one. Each style loads its own sound. Lock it to keep your settings.</p><a class="docs" href="docs/index.html#sound" target="_blank" rel="noopener">See the docs <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></div></div>
     </div>
     <!-- OSC (scope and Wave), then FILTER, VOICE, DELAY, REVERB and the lock. -->
     <div class="sbody">
@@ -428,7 +442,7 @@
         </div>
         <div class="kgroup gdelay" role="group" aria-labelledby="g-delay">
           <div class="knob">
-            <span class="tag" id="g-delay" translate="no">Delay</span>
+            <span class="tagrow"><span class="tag" id="g-delay" translate="no">Delay</span><button class="key fxkey" id="delayon" type="button" aria-pressed="true" aria-label="Delay" title="Turn the delay on or off: its settings stay"><span class="dot" aria-hidden="true"></span><span class="fxstate" aria-hidden="true" translate="no">On</span></button></span>
             <label for="delay" translate="no">Delay</label>
             <div class="dial"><input type="range" id="delay" min="0" max="100" value="15"></div>
             <output class="val" id="delayv" for="delay" translate="no"></output>
@@ -441,20 +455,20 @@
           </div>
           <div class="knob">
             <label for="dfb" translate="no">Delay repeats</label>
-            <div class="dial"><input type="range" id="dfb" min="0" max="85" value="35"></div>
+            <div class="dial"><input type="range" id="dfb" min="0" max="100" value="35"></div>
             <output class="val" id="dfbv" for="dfb" translate="no"></output>
           </div>
         </div>
         <div class="kgroup greverb" role="group" aria-labelledby="g-reverb">
           <div class="knob">
-            <span class="tag" id="g-reverb" translate="no">Reverb</span>
+            <span class="tagrow"><span class="tag" id="g-reverb" translate="no">Reverb</span><button class="key fxkey" id="reverbon" type="button" aria-pressed="true" aria-label="Reverb" title="Turn the reverb on or off: its settings stay"><span class="dot" aria-hidden="true"></span><span class="fxstate" aria-hidden="true" translate="no">On</span></button></span>
             <label for="rev" translate="no">Reverb</label>
             <div class="dial"><input type="range" id="rev" min="0" max="100" value="10"></div>
             <output class="val" id="revv" for="rev" translate="no"></output>
           </div>
           <div class="knob">
             <label for="rsize" translate="no">Reverb time</label>
-            <div class="dial"><input type="range" id="rsize" min="5" max="40" value="20"></div>
+            <div class="dial"><input type="range" id="rsize" min="5" max="100" value="20"></div>
             <output class="val" id="rsizev" for="rsize" translate="no"></output>
           </div>
         </div>
@@ -463,7 +477,7 @@
           <div class="locktile">
             <span class="tag" id="g-slock">Lock</span>
             <button class="key key-lock" id="soundlock" type="button" aria-pressed="false" title="Generate keeps this sound"><svg class="padlock" aria-hidden="true" focusable="false" viewBox="0 0 9 12" width="9" height="12" fill="none" stroke="currentColor" stroke-width="1.125"><rect x=".5625" y="5.8125" width="7.875" height="5.625"/><path class="open" d="M2.25 3.525v-1.5c0-2.7 4.5-2.7 4.5 0v1.5" stroke-linecap="square"/><path class="shut" d="M2.25 5.25V3.335c0-3.447 4.5-3.447 4.5 0V5.25" stroke-linecap="square"/></svg></button>
-            <label for="soundlock">Keep on generate</label>
+            <label for="soundlock">Lock on generate</label>
           </div>
         </div>
       </div>
@@ -475,17 +489,17 @@
     <!-- Phones, 16 steps: pick steps 1-8 or 9-16. -->
     <div class="seqpages" id="seqpages" role="group" aria-label="Steps shown" hidden><span class="lab" aria-hidden="true" translate="no">Steps</span><button class="key" type="button" data-page="0" aria-pressed="true"><span class="dot" aria-hidden="true"></span>1-8</button><button class="key" type="button" data-page="1" aria-pressed="false"><span class="dot" aria-hidden="true"></span>9-16</button></div>
     <div class="gridwrap"><div class="grid" id="grid" translate="no"></div></div>
-    <div class="row seqbar"><button class="key midi-btn" aria-label="Export as MIDI (.mid)"><svg class="ico" aria-hidden="true" focusable="false" width="18" height="13.5" viewBox="0 0 18 13.5"><rect x=".375" y=".375" width="17.25" height="12.75" rx="2.325" fill="none" stroke="currentColor" stroke-width=".75"/><path d="M4.5 0v13.5M9 0v13.5M13.5 0v13.5M0 4.5h18M0 9h18" fill="none" stroke="currentColor" stroke-width=".675" stroke-opacity=".45"/><g fill="currentColor"><circle cx="11.25" cy="2.25" r="1.125"/><circle cx="15.75" cy="2.25" r="1.125"/><circle cx="2.25" cy="6.75" r="1.125"/><circle cx="11.25" cy="6.75" r="1.125"/><circle cx="6.75" cy="11.25" r="1.125"/><circle cx="15.75" cy="11.25" r="1.125"/></g></svg><span><span class="long">Export as MIDI (</span>.mid<span class="long">)</span></span></button><button class="key wav-btn" aria-label="Export audio (.wav)"><svg class="ico" aria-hidden="true" focusable="false" width="18" height="13.5" viewBox="0 0 18 13.5"><path fill="currentColor" d="M0 6.47978C0.0945 6.47978 0.37575 6.52028 0.5625 6.47978C0.74925 6.43928 0.93825 6.37853 1.125 6.24128C1.31175 6.10403 1.50075 5.76878 1.6875 5.65853C1.87425 5.54828 2.06325 5.50103 2.25 5.57978C2.43675 5.65628 2.62575 6.08603 2.8125 6.12428C2.99925 6.16028 3.18825 6.14228 3.375 5.79578C3.56175 5.44928 3.75075 4.52453 3.9375 4.04753C4.12425 3.56828 4.31325 2.92478 4.5 2.92478C4.68675 2.92478 4.87575 3.56828 5.0625 4.04753C5.24925 4.52453 5.43825 5.55053 5.625 5.79578C5.81175 6.04103 6.00075 5.69453 6.1875 5.52128C6.37425 5.34803 6.56325 4.81928 6.75 4.75178C6.93675 4.68653 7.12575 5.03753 7.3125 5.12753C7.49925 5.21753 7.68825 5.71028 7.875 5.29178C8.06175 4.87328 8.25075 3.34778 8.4375 2.61653C8.62425 1.88303 8.81325 0.89978 9 0.89978C9.18675 0.89978 9.37575 1.88303 9.5625 2.61653C9.74925 3.34778 9.93825 4.93403 10.125 5.29178C10.3118 5.64953 10.5007 4.98803 10.6875 4.76303C10.8743 4.53578 11.0632 3.93728 11.25 3.93728C11.4368 3.93728 11.6257 4.43228 11.8125 4.76303C11.9993 5.09153 12.1882 6.03428 12.375 5.91053C12.5618 5.78903 12.7507 4.62128 12.9375 4.02053C13.1243 3.41978 13.3132 2.45678 13.5 2.31278C13.6868 2.16653 13.8757 2.65028 14.0625 3.14753C14.2493 3.64253 14.4382 4.82153 14.625 5.28953C14.8118 5.75753 15.0007 5.95778 15.1875 5.95328C15.3743 5.94653 15.5632 5.35928 15.75 5.26028C15.9368 5.16128 16.1257 5.21978 16.3125 5.35928C16.4993 5.50103 16.6882 5.91503 16.875 6.10178C17.0618 6.28853 17.2507 6.41678 17.4375 6.47978C17.6243 6.54278 17.9055 6.47978 18 6.47978V7.01978C17.9055 7.01978 17.6243 6.95678 17.4375 7.01978C17.2507 7.08278 17.0618 7.21103 16.875 7.39778C16.6882 7.58453 16.4993 7.99853 16.3125 8.14028C16.1257 8.27978 15.9368 8.33828 15.75 8.23928C15.5632 8.14028 15.3743 7.55303 15.1875 7.54628C15.0007 7.54178 14.8118 7.74203 14.625 8.21003C14.4382 8.67803 14.2493 9.85703 14.0625 10.352C13.8757 10.8493 13.6868 11.333 13.5 11.1868C13.3132 11.0428 13.1243 10.0798 12.9375 9.47903C12.7507 8.87828 12.5618 7.71053 12.375 7.58903C12.1882 7.46528 11.9993 8.40803 11.8125 8.73653C11.6257 9.06728 11.4368 9.56228 11.25 9.56228C11.0632 9.56228 10.8743 8.96378 10.6875 8.73653C10.5007 8.51153 10.3118 7.85003 10.125 8.20778C9.93825 8.56553 9.74925 10.1518 9.5625 10.883C9.37575 11.6165 9.18675 12.5998 9 12.5998C8.81325 12.5998 8.62425 11.6165 8.4375 10.883C8.25075 10.1518 8.06175 8.62628 7.875 8.20778C7.68825 7.78928 7.49925 8.28203 7.3125 8.37203C7.12575 8.46203 6.93675 8.81303 6.75 8.74778C6.56325 8.68028 6.37425 8.15153 6.1875 7.97828C6.00075 7.80503 5.81175 7.45853 5.625 7.70378C5.43825 7.94903 5.24925 8.97503 5.0625 9.45203C4.87575 9.93128 4.68675 10.5748 4.5 10.5748C4.31325 10.5748 4.12425 9.93128 3.9375 9.45203C3.75075 8.97503 3.56175 8.05028 3.375 7.70378C3.18825 7.35728 2.99925 7.33928 2.8125 7.37528C2.62575 7.41353 2.43675 7.84328 2.25 7.91978C2.06325 7.99853 1.87425 7.95128 1.6875 7.84103C1.50075 7.73078 1.31175 7.39553 1.125 7.25828C0.93825 7.12103 0.74925 7.06028 0.5625 7.01978C0.37575 6.97928 0.0945 7.01978 0 7.01978V6.47978Z"/></svg><span><span class="long">Export audio (</span>.wav<span class="long">)</span></span></button><div class="info"><button class="infotag" type="button" aria-expanded="false" aria-controls="info-seq" aria-describedby="info-seq-text" aria-label="Info: Edit the steps">Info</button><div class="bubble" id="info-seq" hidden><p id="info-seq-text">Click a step to add or remove a note. Accent makes a step stronger. Tie glides into the next step. Drag the Vel and Gate bars to set loudness and length.</p><a class="docs" href="docs/#sequencer" hidden>See the docs <span aria-hidden="true">↗</span></a></div></div></div>
+    <div class="row seqbar"><div class="row"><button class="key lockkey" id="lock-seq" type="button" aria-pressed="false" title="Lock the sequence: the rhythm and the notes stay when you generate or change the style"><svg class="padlock" aria-hidden="true" focusable="false" viewBox="0 0 9 12" width="6.75" height="9" fill="none" stroke="currentColor" stroke-width="1.125"><rect x=".5625" y="5.8125" width="7.875" height="5.625"/><path class="open" d="M2.25 3.525v-1.5c0-2.7 4.5-2.7 4.5 0v1.5" stroke-linecap="square"/><path class="shut" d="M2.25 5.25V3.335c0-3.447 4.5-3.447 4.5 0V5.25" stroke-linecap="square"/></svg>Lock sequence</button><button class="key" id="keepseq" type="button">Save this idea</button></div><button class="key midi-btn" aria-label="Export as MIDI (.mid)"><svg class="ico" aria-hidden="true" focusable="false" width="18" height="13.5" viewBox="0 0 18 13.5"><rect x=".375" y=".375" width="17.25" height="12.75" rx="2.325" fill="none" stroke="currentColor" stroke-width=".75"/><path d="M4.5 0v13.5M9 0v13.5M13.5 0v13.5M0 4.5h18M0 9h18" fill="none" stroke="currentColor" stroke-width=".675" stroke-opacity=".45"/><g fill="currentColor"><circle cx="11.25" cy="2.25" r="1.125"/><circle cx="15.75" cy="2.25" r="1.125"/><circle cx="2.25" cy="6.75" r="1.125"/><circle cx="11.25" cy="6.75" r="1.125"/><circle cx="6.75" cy="11.25" r="1.125"/><circle cx="15.75" cy="11.25" r="1.125"/></g></svg><span><span class="long">Export as MIDI (</span>.mid<span class="long">)</span></span></button><button class="key wav-btn" aria-label="Export audio (.wav)"><svg class="ico" aria-hidden="true" focusable="false" width="18" height="13.5" viewBox="0 0 18 13.5"><path fill="currentColor" d="M0 6.47978C0.0945 6.47978 0.37575 6.52028 0.5625 6.47978C0.74925 6.43928 0.93825 6.37853 1.125 6.24128C1.31175 6.10403 1.50075 5.76878 1.6875 5.65853C1.87425 5.54828 2.06325 5.50103 2.25 5.57978C2.43675 5.65628 2.62575 6.08603 2.8125 6.12428C2.99925 6.16028 3.18825 6.14228 3.375 5.79578C3.56175 5.44928 3.75075 4.52453 3.9375 4.04753C4.12425 3.56828 4.31325 2.92478 4.5 2.92478C4.68675 2.92478 4.87575 3.56828 5.0625 4.04753C5.24925 4.52453 5.43825 5.55053 5.625 5.79578C5.81175 6.04103 6.00075 5.69453 6.1875 5.52128C6.37425 5.34803 6.56325 4.81928 6.75 4.75178C6.93675 4.68653 7.12575 5.03753 7.3125 5.12753C7.49925 5.21753 7.68825 5.71028 7.875 5.29178C8.06175 4.87328 8.25075 3.34778 8.4375 2.61653C8.62425 1.88303 8.81325 0.89978 9 0.89978C9.18675 0.89978 9.37575 1.88303 9.5625 2.61653C9.74925 3.34778 9.93825 4.93403 10.125 5.29178C10.3118 5.64953 10.5007 4.98803 10.6875 4.76303C10.8743 4.53578 11.0632 3.93728 11.25 3.93728C11.4368 3.93728 11.6257 4.43228 11.8125 4.76303C11.9993 5.09153 12.1882 6.03428 12.375 5.91053C12.5618 5.78903 12.7507 4.62128 12.9375 4.02053C13.1243 3.41978 13.3132 2.45678 13.5 2.31278C13.6868 2.16653 13.8757 2.65028 14.0625 3.14753C14.2493 3.64253 14.4382 4.82153 14.625 5.28953C14.8118 5.75753 15.0007 5.95778 15.1875 5.95328C15.3743 5.94653 15.5632 5.35928 15.75 5.26028C15.9368 5.16128 16.1257 5.21978 16.3125 5.35928C16.4993 5.50103 16.6882 5.91503 16.875 6.10178C17.0618 6.28853 17.2507 6.41678 17.4375 6.47978C17.6243 6.54278 17.9055 6.47978 18 6.47978V7.01978C17.9055 7.01978 17.6243 6.95678 17.4375 7.01978C17.2507 7.08278 17.0618 7.21103 16.875 7.39778C16.6882 7.58453 16.4993 7.99853 16.3125 8.14028C16.1257 8.27978 15.9368 8.33828 15.75 8.23928C15.5632 8.14028 15.3743 7.55303 15.1875 7.54628C15.0007 7.54178 14.8118 7.74203 14.625 8.21003C14.4382 8.67803 14.2493 9.85703 14.0625 10.352C13.8757 10.8493 13.6868 11.333 13.5 11.1868C13.3132 11.0428 13.1243 10.0798 12.9375 9.47903C12.7507 8.87828 12.5618 7.71053 12.375 7.58903C12.1882 7.46528 11.9993 8.40803 11.8125 8.73653C11.6257 9.06728 11.4368 9.56228 11.25 9.56228C11.0632 9.56228 10.8743 8.96378 10.6875 8.73653C10.5007 8.51153 10.3118 7.85003 10.125 8.20778C9.93825 8.56553 9.74925 10.1518 9.5625 10.883C9.37575 11.6165 9.18675 12.5998 9 12.5998C8.81325 12.5998 8.62425 11.6165 8.4375 10.883C8.25075 10.1518 8.06175 8.62628 7.875 8.20778C7.68825 7.78928 7.49925 8.28203 7.3125 8.37203C7.12575 8.46203 6.93675 8.81303 6.75 8.74778C6.56325 8.68028 6.37425 8.15153 6.1875 7.97828C6.00075 7.80503 5.81175 7.45853 5.625 7.70378C5.43825 7.94903 5.24925 8.97503 5.0625 9.45203C4.87575 9.93128 4.68675 10.5748 4.5 10.5748C4.31325 10.5748 4.12425 9.93128 3.9375 9.45203C3.75075 8.97503 3.56175 8.05028 3.375 7.70378C3.18825 7.35728 2.99925 7.33928 2.8125 7.37528C2.62575 7.41353 2.43675 7.84328 2.25 7.91978C2.06325 7.99853 1.87425 7.95128 1.6875 7.84103C1.50075 7.73078 1.31175 7.39553 1.125 7.25828C0.93825 7.12103 0.74925 7.06028 0.5625 7.01978C0.37575 6.97928 0.0945 7.01978 0 7.01978V6.47978Z"/></svg><span><span class="long">Export audio (</span>.wav<span class="long">)</span></span></button><div class="info"><button class="infotag" type="button" aria-expanded="false" aria-controls="info-seq" aria-describedby="info-seq-text" aria-label="Info: Edit the steps">Info</button><div class="bubble" id="info-seq" hidden><p id="info-seq-text">Click a step to add or remove a note. Accent makes a step stronger. Tie glides into the next step. Drag the Vel and Gate bars to set loudness and length. Lock sequence keeps your line when you generate or change the style.</p><a class="docs" href="docs/index.html#sequencer" target="_blank" rel="noopener">See the docs <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></div></div></div>
   </section>
 
   <section class="panel gear" id="keys" aria-label="Keys and pads">
-    <div><h2>Play it on your gear</h2><p class="cap">Pick a step to see its note on the keyboard and the pads</p></div>
+    <div><h2>Play it on your gear</h2><p class="cap">Pick a step to see and hear its note. Click the keys and the pads to play them.</p></div>
     <div class="stepsel" id="stepsel"></div>
     <div class="gearrow">
-      <div class="gblock"><span class="tag">Keyboard</span><div class="kbwrap"><div class="kb" id="kb"></div></div></div>
-      <div class="gblock pblock"><span class="tag">Pads</span><div class="padgrid" id="pads" aria-label="Generic pad layout"></div></div>
+      <div class="gblock"><span class="tag">Keyboard</span><div class="kbwrap"><div class="kb" id="kb" role="group" aria-label="Keyboard"></div></div></div>
+      <div class="gblock pblock"><span class="tag">Pads</span><div class="padgrid" id="pads" role="group" aria-label="Pads"></div></div>
     </div>
-    <div class="legendrow"><ul class="legend"><li><i class="sel"></i>Selected</li><li><i></i>Used in the sequence</li></ul><div class="info"><button class="infotag" type="button" aria-expanded="false" aria-controls="info-keys" aria-describedby="info-keys-text" aria-label="Info: Play it on your gear">Info</button><div class="bubble" id="info-keys" hidden><p id="info-keys-text">Pick a step to see its note on the keyboard and the pads. On the keyboard, the sharps are the round black keys between the white keys. Bottom pad row: white keys. Top pad row: sharps. Use your controller's octave buttons to reach the right octave.</p><a class="docs" href="docs/#keys" hidden>See the docs <span aria-hidden="true">↗</span></a></div></div></div>
+    <div class="legendrow"><ul class="legend"><li><i class="sel"></i>Selected</li><li><i></i>Used in the sequence</li></ul><div class="info"><button class="infotag" type="button" aria-expanded="false" aria-controls="info-keys" aria-describedby="info-keys-text" aria-label="Info: Play it on your gear">Info</button><div class="bubble" id="info-keys" hidden><p id="info-keys-text">Pick a step to see its note on the keyboard and the pads, and hear it when the loop is stopped. Click a key or a pad to play its note: the steps do not change. Oct + and Oct − move the pads by an octave. On the keyboard, the sharps are the round black keys between the white keys. Bottom pad row: white keys. Top pad row: sharps. Use your controller's octave buttons to reach the right octave.</p><a class="docs" href="docs/index.html#keys" target="_blank" rel="noopener">See the docs <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></div></div></div>
     <dl class="kbinfo" translate="no" aria-label="Selected step">
       <div><dt>Step</dt><dd id="ki-step"></dd></div>
       <div><dt>Note</dt><dd id="ki-note"></dd></div>
@@ -508,7 +522,7 @@
       </label>
       <button class="key" id="midi" aria-label="Export as MIDI (.mid)"><svg class="ico" aria-hidden="true" focusable="false" width="18" height="13.5" viewBox="0 0 18 13.5"><rect x=".375" y=".375" width="17.25" height="12.75" rx="2.325" fill="none" stroke="currentColor" stroke-width=".75"/><path d="M4.5 0v13.5M9 0v13.5M13.5 0v13.5M0 4.5h18M0 9h18" fill="none" stroke="currentColor" stroke-width=".675" stroke-opacity=".45"/><g fill="currentColor"><circle cx="11.25" cy="2.25" r="1.125"/><circle cx="15.75" cy="2.25" r="1.125"/><circle cx="2.25" cy="6.75" r="1.125"/><circle cx="11.25" cy="6.75" r="1.125"/><circle cx="6.75" cy="11.25" r="1.125"/><circle cx="15.75" cy="11.25" r="1.125"/></g></svg><span><span class="long">Export as MIDI (</span>.mid<span class="long">)</span></span></button>
       <button class="key" id="wav" aria-label="Export audio (.wav)"><svg class="ico" aria-hidden="true" focusable="false" width="18" height="13.5" viewBox="0 0 18 13.5"><path fill="currentColor" d="M0 6.47978C0.0945 6.47978 0.37575 6.52028 0.5625 6.47978C0.74925 6.43928 0.93825 6.37853 1.125 6.24128C1.31175 6.10403 1.50075 5.76878 1.6875 5.65853C1.87425 5.54828 2.06325 5.50103 2.25 5.57978C2.43675 5.65628 2.62575 6.08603 2.8125 6.12428C2.99925 6.16028 3.18825 6.14228 3.375 5.79578C3.56175 5.44928 3.75075 4.52453 3.9375 4.04753C4.12425 3.56828 4.31325 2.92478 4.5 2.92478C4.68675 2.92478 4.87575 3.56828 5.0625 4.04753C5.24925 4.52453 5.43825 5.55053 5.625 5.79578C5.81175 6.04103 6.00075 5.69453 6.1875 5.52128C6.37425 5.34803 6.56325 4.81928 6.75 4.75178C6.93675 4.68653 7.12575 5.03753 7.3125 5.12753C7.49925 5.21753 7.68825 5.71028 7.875 5.29178C8.06175 4.87328 8.25075 3.34778 8.4375 2.61653C8.62425 1.88303 8.81325 0.89978 9 0.89978C9.18675 0.89978 9.37575 1.88303 9.5625 2.61653C9.74925 3.34778 9.93825 4.93403 10.125 5.29178C10.3118 5.64953 10.5007 4.98803 10.6875 4.76303C10.8743 4.53578 11.0632 3.93728 11.25 3.93728C11.4368 3.93728 11.6257 4.43228 11.8125 4.76303C11.9993 5.09153 12.1882 6.03428 12.375 5.91053C12.5618 5.78903 12.7507 4.62128 12.9375 4.02053C13.1243 3.41978 13.3132 2.45678 13.5 2.31278C13.6868 2.16653 13.8757 2.65028 14.0625 3.14753C14.2493 3.64253 14.4382 4.82153 14.625 5.28953C14.8118 5.75753 15.0007 5.95778 15.1875 5.95328C15.3743 5.94653 15.5632 5.35928 15.75 5.26028C15.9368 5.16128 16.1257 5.21978 16.3125 5.35928C16.4993 5.50103 16.6882 5.91503 16.875 6.10178C17.0618 6.28853 17.2507 6.41678 17.4375 6.47978C17.6243 6.54278 17.9055 6.47978 18 6.47978V7.01978C17.9055 7.01978 17.6243 6.95678 17.4375 7.01978C17.2507 7.08278 17.0618 7.21103 16.875 7.39778C16.6882 7.58453 16.4993 7.99853 16.3125 8.14028C16.1257 8.27978 15.9368 8.33828 15.75 8.23928C15.5632 8.14028 15.3743 7.55303 15.1875 7.54628C15.0007 7.54178 14.8118 7.74203 14.625 8.21003C14.4382 8.67803 14.2493 9.85703 14.0625 10.352C13.8757 10.8493 13.6868 11.333 13.5 11.1868C13.3132 11.0428 13.1243 10.0798 12.9375 9.47903C12.7507 8.87828 12.5618 7.71053 12.375 7.58903C12.1882 7.46528 11.9993 8.40803 11.8125 8.73653C11.6257 9.06728 11.4368 9.56228 11.25 9.56228C11.0632 9.56228 10.8743 8.96378 10.6875 8.73653C10.5007 8.51153 10.3118 7.85003 10.125 8.20778C9.93825 8.56553 9.74925 10.1518 9.5625 10.883C9.37575 11.6165 9.18675 12.5998 9 12.5998C8.81325 12.5998 8.62425 11.6165 8.4375 10.883C8.25075 10.1518 8.06175 8.62628 7.875 8.20778C7.68825 7.78928 7.49925 8.28203 7.3125 8.37203C7.12575 8.46203 6.93675 8.81303 6.75 8.74778C6.56325 8.68028 6.37425 8.15153 6.1875 7.97828C6.00075 7.80503 5.81175 7.45853 5.625 7.70378C5.43825 7.94903 5.24925 8.97503 5.0625 9.45203C4.87575 9.93128 4.68675 10.5748 4.5 10.5748C4.31325 10.5748 4.12425 9.93128 3.9375 9.45203C3.75075 8.97503 3.56175 8.05028 3.375 7.70378C3.18825 7.35728 2.99925 7.33928 2.8125 7.37528C2.62575 7.41353 2.43675 7.84328 2.25 7.91978C2.06325 7.99853 1.87425 7.95128 1.6875 7.84103C1.50075 7.73078 1.31175 7.39553 1.125 7.25828C0.93825 7.12103 0.74925 7.06028 0.5625 7.01978C0.37575 6.97928 0.0945 7.01978 0 7.01978V6.47978Z"/></svg><span><span class="long">Export audio (</span>.wav<span class="long">)</span></span></button>
-      <div class="info"><button class="infotag" type="button" aria-expanded="false" aria-controls="info-export" aria-describedby="info-export-text" aria-label="Info: Export MIDI and audio">Info</button><div class="bubble" id="info-export" hidden><p id="info-export-text">The .mid file holds the bass line, ready to drop into your DAW. The .wav is a short loop of the demo sound, just a preview. If the download does not start by itself, a link appears under the keys: click it.</p><a class="docs" href="docs/#export" hidden>See the docs <span aria-hidden="true">↗</span></a></div></div>
+      <div class="info"><button class="infotag" type="button" aria-expanded="false" aria-controls="info-export" aria-describedby="info-export-text" aria-label="Info: Export MIDI and audio">Info</button><div class="bubble" id="info-export" hidden><p id="info-export-text">The .mid file holds the bass line, ready to drop into your DAW. The .wav is a short loop of the demo sound, just a preview: stereo, 44.1 kHz, 16 bit. If the download does not start by itself, a link appears under the keys: click it.</p><a class="docs" href="docs/index.html#export" target="_blank" rel="noopener">See the docs <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></div></div>
     </div>
     <p class="note" id="midiout" aria-live="polite"></p>
   </section>
@@ -532,7 +546,7 @@
       <button class="key" id="copy">Copy as text</button>
       <button class="key" id="txt"><svg class="ico" aria-hidden="true" focusable="false" width="18" height="13.5" viewBox="0 0 18 13.5" fill="none" stroke="currentColor"><path d="M4.8 5.85 9 10.05l4.2-4.2" stroke-width="1.125"/><path d="M9 2.25v7.8" stroke-width="1.69" stroke-linejoin="round"/><path d="M4.2 12.75h9.6" stroke-width="1.125" stroke-linejoin="round"/></svg>Download .txt</button>
       <p class="copyout" id="copyout" aria-live="polite"></p>
-      <div class="info"><button class="infotag" type="button" aria-expanded="false" aria-controls="info-copy" aria-describedby="info-copy-text" aria-label="Info: Copy on your instrument">Info</button><div class="bubble" id="info-copy" hidden><p id="info-copy-text">Semitones is the distance from the root note, handy if you transpose. Velocity (0 to 127) and gate (% of the step) are indicative: set them on your instrument. For a tied step, turn on glide on your synth and lengthen the note.</p><a class="docs" href="docs/#copy" hidden>See the docs <span aria-hidden="true">↗</span></a></div></div>
+      <div class="info"><button class="infotag" type="button" aria-expanded="false" aria-controls="info-copy" aria-describedby="info-copy-text" aria-label="Info: Copy on your instrument">Info</button><div class="bubble" id="info-copy" hidden><p id="info-copy-text">Semitones is the distance from the root note, handy if you transpose. Velocity (0 to 127) and gate (% of the step) are indicative: set them on your instrument. For a tied step, turn on glide on your synth and lengthen the note.</p><a class="docs" href="docs/index.html#copy" target="_blank" rel="noopener">See the docs <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></div></div>
     </div>
   </section>
 
@@ -544,10 +558,10 @@
     <div class="asec">
       <p>Bass Assembly helps when you stare at an empty sequencer. Pick a style, a root note and a scale, press generate, and you get a short bass pattern of 8 or 16 steps with its own accents, ties, velocity and gate. Every result is editable, so a happy accident becomes a starting point.</p>
       <p>The generator follows the habits of each genre. Acid favors minor pentatonic notes, accents and slides. EBM keeps a tight, driving pulse on the beat. Industrial leaves more space and leans on the root. Dark wave moves between the root, the fifth and the minor third.</p>
-      <p>Bass Assembly is a free and open source project made by LPDLS (Chris Bonnet), released under the MIT license. The code is on GitHub. Feedback, bugs and ideas are welcome: <a href="https://github.com/chrislpdls/bass-assembly/issues" rel="noopener">open an issue on GitHub</a> or write to <a href="mailto:hello@bassassembly.app">hello@bassassembly.app</a>. Designers who know Figma can also make a theme: ask for the Figma file. The themes I choose go on the site, with the name of their designer. The fonts are Geist, Geist Mono and Geist Pixel under the SIL Open Font License. The design is inspired by hardware mixers and sequencers and by Dieter Rams's audio designs for Braun.</p>
+      <p>Bass Assembly is a free and open source project made by LPDLS (Chris Bonnet), released under the MIT license. The code is on GitHub. Feedback, bugs and ideas are welcome: <a href="https://github.com/chrislpdls/bass-assembly/issues" rel="noopener">open an issue on GitHub</a> or write to <a href="mailto:hello@bassassembly.app">hello@bassassembly.app</a>. Designers who know Figma can also make a theme: ask for the Figma file. The themes I choose go on the site, with the name of their designer. The fonts are Geist, Geist Mono and Geist Pixel under the SIL Open Font License. The design is inspired by hardware mixers and sequencers and by Dieter Rams's audio designs for Braun. Thanks to all the testers for their feedback.</p>
       <div class="links">
         <a class="key" href="https://github.com/chrislpdls/bass-assembly" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
-        <span class="key" role="link" aria-disabled="true" title="Docs are coming soon">Docs <span aria-hidden="true">↗</span><span class="sr"> (coming soon)</span></span>
+        <a class="key" href="docs/index.html" target="_blank" rel="noopener" title="User guide, in a new tab">Docs <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
         <a class="key" href="mailto:hello@bassassembly.app">Contact</a>
         <div class="paygroup">
           <a class="key" href="https://payment-links.mollie.com/payment/xU3Q6rWtBZeQ2CxgGByTX" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" focusable="false" width="18" height="13.5" viewBox="0 0 12 9"><path fill="currentColor" d="M2.25 0H3V0.75H2.25V0ZM4.5 0H5.25V0.75H4.5V0ZM6.75 0H7.5V0.75H6.75V0ZM1.5 0.75H2.25V1.5H1.5V0.75ZM3.75 0.75H4.5V1.5H3.75V0.75ZM6 0.75H6.75V1.5H6V0.75ZM1.5 1.5H2.25V2.25H1.5V1.5ZM3.75 1.5H4.5V2.25H3.75V1.5ZM6 1.5H6.75V2.25H6V1.5ZM2.25 2.25H3V3H2.25V2.25ZM4.5 2.25H5.25V3H4.5V2.25ZM6.75 2.25H7.5V3H6.75V2.25ZM0.75 3.75H8.25V4.5H0.75V3.75ZM0.75 4.5H10.5V5.25H0.75V4.5ZM0.75 5.25H8.25V6H0.75V5.25ZM9.75 5.25H11.25V6H9.75V5.25ZM0.75 6H8.25V6.75H0.75V6ZM9.75 6H11.25V6.75H9.75V6ZM0.75 6.75H10.5V7.5H0.75V6.75ZM1.5 7.5H7.5V8.25H1.5V7.5ZM2.25 8.25H6.75V9H2.25V8.25Z"/></svg>Buy me a coffee<span class="sr"> (opens in a new tab)</span></a>
@@ -574,16 +588,20 @@
         <p>Bass Assembly is a free bassline generator and 16 step sequencer that runs in your browser. It suggests short bass patterns in styles such as acid, EBM, industrial and dark wave, plays them with a built-in synth, and lets you edit every step by hand.</p>
       </details>
       <details>
+        <summary>Is Bass Assembly an AI bassline generator?</summary>
+        <p>No. There is no AI and no trained model. Each style has its own rules: how likely each step is to play, which notes of the scale come more often, how often accents and slides appear. Generate bassline picks a new line at random within those rules, in your browser.</p>
+      </details>
+      <details>
         <summary>How do I make an acid bassline?</summary>
         <p>Choose the Acid style and keep the minor pentatonic scale. Lock the style so Generate bassline keeps it. Use ties for slides, add accents on a few steps, and push the resonance in the Sound panel. Generate again until a pattern grooves, then fine tune notes, velocity and gate in the grid.</p>
       </details>
       <details>
         <summary>How do the locks work?</summary>
-        <p>Each lock tells Generate bassline what to keep. Rhythm keeps which steps play, the accents, ties, velocity, gate, tempo, swing, step count and Half loop. Notes keeps the note, scale, octave and pitches. Sound keeps the Sound panel settings, and Style keeps the style. The padlock next to Octave keeps only the octave. Lock the rhythm you like and generate again to hear new notes on it, or lock the notes and try new rhythms.</p>
+        <p>Each lock tells Generate bassline what to keep. Rhythm keeps which steps play, the accents, ties, velocity, gate, tempo, swing, step count and Half loop. Notes keeps the note, scale, octave and pitches. Sound keeps the Sound panel settings, and Style keeps the style. The padlock next to Octave keeps only the octave. Lock the rhythm you like and generate again to hear new notes on it, or lock the notes and try new rhythms. Rhythm and Notes together keep the whole sequence: Lock sequence, under the steps, locks both, so you can change the style or the sound.</p>
       </details>
       <details>
         <summary>Can I export the bassline as a MIDI file?</summary>
-        <p>Yes. Export 1, 2 or 4 bars as a .mid file and drag it into your DAW, or load it into any hardware or software sequencer that reads MIDI files. Swing and humanize are included in the export.</p>
+        <p>Yes. Export 1, 2 or 4 bars as a .mid file and drag it into your DAW, or load it into any hardware or software sequencer that reads MIDI files. Swing and humanize are included in the export. You can also export the demo sound as a .wav loop: stereo, 44.1 kHz, 16 bit.</p>
       </details>
       <details>
         <summary>How do I play the pattern on my own synth or pad controller?</summary>

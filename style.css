@@ -454,6 +454,16 @@ section[id] {
   margin: 0;
 }
 
+/* Title with an Info tag on the right. */
+.titlerow.infotitle {
+  align-items: center;
+  gap: 4px;
+}
+
+.infotitle h2 {
+  white-space: nowrap;
+}
+
 .mainkeys {
   display: flex;
   gap: 8px;
@@ -739,10 +749,10 @@ section[id] {
   white-space: nowrap;
 }
 
-/* Style lock: 8px after "Style". */
+/* Style lock: 8px after "Bassline style". */
 .stylebox .key.key-lock {
   position: absolute;
-  left: calc(41.68 * var(--ss));
+  left: calc(86.7 * var(--ss));
   top: calc(108.2 * var(--ss));
   width: calc(28 * var(--ss));
   height: calc(28 * var(--ss));
@@ -1167,10 +1177,31 @@ section[id] {
   margin-top: 30px;
 }
 
-.controls .knob > .tag, .controls .locktile > .tag {
+.controls .knob > .tag, .controls .locktile > .tag, .controls .knob > .tagrow {
   position: absolute;
   left: 0;
   top: -30px;
+}
+
+/* Delay and Reverb: an On / Off key centred on the group name. Off: the
+   knobs fade, their values stay. */
+.tagrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 18px;
+}
+
+.tagrow > .tag {
+  flex: none;
+}
+
+.tagrow > .fxkey {
+  border-radius: 6px;
+}
+
+.fxoff .knob > :not(.tagrow) {
+  opacity: .35;
 }
 
 .row {
@@ -1620,6 +1651,41 @@ button:hover {
   box-shadow: var(--rbp);
 }
 
+/* Keys and pads play their note on a click. */
+.wk, .bk, .pd.hw-pad {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The focus ring follows the shape of the key. */
+.wk:focus-visible, .bk:focus-visible {
+  outline: none;
+}
+
+.wk:focus-visible span, .bk:focus-visible span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.by-pointer .wk:focus-visible span, .by-pointer .bk:focus-visible span {
+  outline: none;
+}
+
+.wk:active span {
+  box-shadow: var(--rp);
+}
+
+.bk:active span {
+  box-shadow: var(--rbp);
+}
+
+.pd.hw-pad:active {
+  box-shadow: var(--relief-pad-pressed);
+}
+
 /* Pads: 8 columns plus the octave pads. */
 .padgrid {
   display: grid;
@@ -2004,6 +2070,18 @@ button:hover {
   top: 100%;
   height: 8px;
 } /* keeps the hover over the gap */
+
+/* Under a title the bubble opens down, no wider than the panel. */
+.info.down .bubble {
+  top: calc(100% + 8px);
+  bottom: auto;
+  max-width: min(100vw - 32px, 100cqw);
+}
+
+.info.down .bubble::after {
+  top: auto;
+  bottom: 100%;
+}
 
 .bubble p {
   margin: 0;
@@ -2619,7 +2697,7 @@ details a {
     flex-direction: column;
   }
 
-  .titlerow.seqtitle {
+  .titlerow.seqtitle, .titlerow.infotitle {
     flex-direction: row;
   }
 
@@ -2672,6 +2750,29 @@ details a {
     top: -14px;
     font-size: 6px;
     line-height: 8px;
+  }
+
+  .controls .knob > .tagrow {
+    top: -14px;
+    height: 14px;
+  }
+
+  .tagrow > .tag {
+    font-size: 6px;
+    line-height: 8px;
+  }
+
+  .tagrow > .fxkey {
+    height: 24px;
+    gap: 4.8px;
+    padding: 0 9.6px;
+    border-radius: 4.8px;
+    font-size: 8.8px;
+  }
+
+  .tagrow > .fxkey .dot {
+    width: 3.6px;
+    height: 3.6px;
   }
 
   /* Play it on your gear: the keyboard shrinks to fill the width, pads too. */
@@ -3070,7 +3171,7 @@ details a {
     gap: 0;
   }
 
-  .group > .tag {
+  .group > .tag, .taglock .tag {
     font-size: 6px;
     line-height: 8px;
   }
@@ -3086,16 +3187,89 @@ details a {
   color: var(--ink-2);
 }
 
-.key-lock .padlock {
+.padlock {
   overflow: visible;
 }
 
-.key-lock .shut, .key-lock[aria-pressed="true"] .open {
+.padlock .shut, [aria-pressed="true"] > .padlock .open {
   display: none;
 }
 
-.key-lock[aria-pressed="true"] .shut {
+[aria-pressed="true"] > .padlock .shut {
   display: inline;
+}
+
+/* Key with a small padlock before its name (Rhythm, Notes, Sound, Style, Lock sequence). */
+.lockkey .padlock, .taglock .padlock {
+  color: var(--ink-2);
+}
+
+.taglock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.taglock .padlock {
+  display: block;
+}
+
+/* Lines from the middle of Rhythm and Notes, down to "whole sequence". */
+.pair {
+  position: relative;
+  display: flex;
+  gap: 6px;
+}
+
+.pair .lockkey {
+  position: relative;
+}
+
+.pair .lockkey::before {
+  content: "";
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  right: -3px;
+  height: 7px;
+  border: solid var(--ink-2);
+  border-width: 0 0 .75px .75px;
+  pointer-events: none;
+}
+
+.pair .lockkey + .lockkey::before {
+  left: -3px;
+  right: 50%;
+  border-width: 0 .75px .75px 0;
+}
+
+.pair::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 11px);
+  left: calc(50% + 1.75px);
+  height: 6px;
+  border-left: .75px solid var(--ink-2);
+}
+
+.whole {
+  position: absolute;
+  top: calc(100% + 20px);
+  left: calc(50% + 1.75px);
+  translate: -50% 0;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* Locked style: the selector does not turn. */
+.selknob.locked .sopt, .selknob.locked .sk {
+  cursor: not-allowed;
+}
+
+.selknob.locked .sopt:not(:has(input:checked)) {
+  opacity: .45;
 }
 
 /* Octave lock: 8px after the "Octave" label. */
@@ -3124,6 +3298,25 @@ details a {
 
   .octbox .key.key-lock {
     left: 48px;
+  }
+
+  /* Room for "whole sequence" under the locks. */
+  .actions .locks {
+    align-items: flex-start;
+  }
+
+  .pair {
+    margin-bottom: 34px;
+  }
+
+  .whole {
+    left: 0;
+    translate: none;
+  }
+
+  /* Lock sequence and Save on their own row. */
+  .seqbar > .row {
+    flex-basis: 100%;
   }
 }
 
@@ -3549,7 +3742,12 @@ details a {
     }
 
     .tools {
-      column-gap: clamp(16px, 100cqw - 584px, 40px);
+      column-gap: clamp(16px, 100cqw - 602px, 40px);
+    }
+
+    /* 1024px: the four locks stay on one row. */
+    .locks .lockkey {
+      padding-inline: clamp(9.7px, (100cqw - 618px) / 8 + 12px, 12px);
     }
   }
 
@@ -3638,6 +3836,29 @@ details a {
       top: -14px;
       font-size: 6px;
       line-height: 8px;
+    }
+
+    .controls .knob > .tagrow {
+      top: -14px;
+      height: 14px;
+    }
+
+    .tagrow > .tag {
+      font-size: 6px;
+      line-height: 8px;
+    }
+
+    .tagrow > .fxkey {
+      height: 24px;
+      gap: 4.8px;
+      padding: 0 9.6px;
+      border-radius: 4.8px;
+      font-size: 8.8px;
+    }
+
+    .tagrow > .fxkey .dot {
+      width: 3.6px;
+      height: 3.6px;
     }
 
     .controls .locktile > .tag {
