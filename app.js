@@ -42,7 +42,7 @@
     var a = document.activeElement, sel = "";
     if (a && a !== box && box.contains(a)) {
       Array.prototype.forEach.call(a.attributes, function (at) {
-        if (at.name.indexOf("data-") === 0) sel += "[" + at.name + '="' + at.value + '"]';
+        if (at.name.indexOf("data-") === 0) sel += "[" + at.name + '="' + CSS.escape(at.value) + '"]';
       });
     }
     box.innerHTML = html;
@@ -51,14 +51,27 @@
   }
   // Radio groups (Style, Octave, Steps, Half loop): read and set the checked value.
   function getR(id) { var c = $(id).querySelector("input:checked"); return c ? c.value : ""; }
-  function setR(id, v) { var c = $(id).querySelector('input[value="' + v + '"]'); if (c) c.checked = true; }
-  var saved = [];
-  try { saved = JSON.parse(localStorage.getItem("bassassembly-ideas") || "[]"); } catch (e) { saved = []; }
-  // V1 saved a theme. V2 has one theme, so remove it.
-  try { localStorage.removeItem("bassassembly-theme"); } catch (e) {}
-  // Keep only valid saved ideas.
-  if (!Array.isArray(saved)) saved = [];
-  saved = saved.filter(function (x) { return x && typeof x === "object" && typeof x.label === "string" && x.state && typeof x.state === "object"; });
+  function setR(id, v) { var c = $(id).querySelector('input[value="' + CSS.escape(String(v)) + '"]'); if (c) c.checked = true; }
+  // Saved ideas from browser storage: keep valid entries only, as many as Save keeps.
+  var MAX_IDEAS = 30;
+  function readSaved() {
+    var list;
+    try { list = JSON.parse(localStorage.getItem("bassassembly-ideas") || "[]"); } catch (e) { list = []; }
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (x) {
+      return x && typeof x === "object" && typeof x.label === "string" && x.label.length <= 200 && x.state && typeof x.state === "object";
+    }).slice(0, MAX_IDEAS);
+  }
+  var saved = readSaved();
+  // Theme: ABS (no attribute) or VOID#000. theme.js applies the saved one before the first paint.
+  function setTheme(t) {
+    var root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+    if (t === "void") root.setAttribute("data-theme", "void"); else root.removeAttribute("data-theme");
+    try { if (t === "void") localStorage.setItem("bassassembly-theme", "void"); else localStorage.removeItem("bassassembly-theme"); } catch (e) {}
+    if (meta) meta.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim());
+  }
+  setR("themesw", document.documentElement.getAttribute("data-theme") === "void" ? "void" : "abs");
+  $("themesw").addEventListener("change", function (e) { setTheme(e.target.value); });
 
   function blank() { var a = []; for (var i = 0; i < 16; i++) a.push({ on: false, m: 0, acc: false, tie: false, vel: 100, gate: .6 }); return a; }
   S.steps = blank();
@@ -98,8 +111,8 @@
     }
   }
   /* Locks: what Generate bassline, New pattern and Vary steps must not change.
-     Rhythm, Notes, Sound, Style and Octave. Not saved with the ideas. */
-  var LOCK = { rhythm: false, notes: false, sound: false, style: false, oct: false };
+     Rhythm, Notes, Sound, Style, Octave, Steps and Tempo. Not saved with the ideas. */
+  var LOCK = { rhythm: false, notes: false, sound: false, style: false, oct: false, steps: false, bpm: false };
   function bothLocked() { return LOCK.rhythm && LOCK.notes; }
   // Returns false when there is nothing to change.
   // prevN: the step count before the change.
@@ -390,6 +403,7 @@
       else { kb += open + (pc === 0 ? "C" + (Math.floor(m / 12) - 1) : "") + "</span></div>"; wi++; }
     }
     $("kb").style.setProperty("--nw", wi);
+    $("kb").classList.toggle("narrow", wi > 15); // 15 = the key count of --s in style.css
     setHTML($("kb"), kb);
     rove("kb"); rove("pads");
     kbReveal();
@@ -499,7 +513,12 @@
   function status(t) { $("status").textContent = t; }
 
   /* ---------- Saved ideas ---------- */
-  function persist() { try { localStorage.setItem("bassassembly-ideas", JSON.stringify(saved)); } catch (e) {} }
+  // False when the browser refuses (storage off or full): the list then lasts for this visit only.
+  // pending: ideas saved while it refused, never written; a successful write includes them.
+  var pending = [];
+  function persist() {
+    try { localStorage.setItem("bassassembly-ideas", JSON.stringify(saved)); pending = []; return true; } catch (e) { return false; }
+  }
   // Saved ideas list, hidden when empty. A new idea flashes once.
   function savedList(justSaved) {
     $("ideas").hidden = !saved.length;
@@ -515,14 +534,17 @@
     return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
   }
   // Saved ideas come from browser storage: keep only valid keys and values.
-  function num(v, lo, hi, d) { v = +v; return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
+  // Numbers and numeric strings only: converting an object could throw.
+  function toNum(v) { return typeof v === "number" || typeof v === "string" ? +v : NaN; }
+  function num(v, lo, hi, d) { v = toNum(v); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
+  function ownKey(o, k, d) { return typeof k === "string" && has(o, k) ? k : d; }
   function cleanState(st) {
     var c = {}, i;
-    c.style = has(STYLES, st.style) ? st.style : "acid";
-    c.scale = has(SCALES, st.scale) ? st.scale : "minpent";
+    c.style = ownKey(STYLES, st.style, "acid");
+    c.scale = ownKey(SCALES, st.scale, "minpent");
     c.root = Math.round(num(st.root, 0, 11, 0));
-    c.oct = [1, 2, 3].indexOf(+st.oct) >= 0 ? +st.oct : 2;
-    c.n = +st.n === 8 ? 8 : 16;
+    c.oct = [1, 2, 3].indexOf(toNum(st.oct)) >= 0 ? toNum(st.oct) : 2;
+    c.n = toNum(st.n) === 8 ? 8 : 16;
     // Density: no control any more, still read from old saved ideas.
     c.dens = Math.round(num(st.dens, 10, 100, STYLES[c.style].dens));
     c.rep = st.rep !== false;
@@ -541,7 +563,7 @@
       c.snd = { wave: ["square", "sawtooth", "triangle"].indexOf(d.wave) >= 0 ? d.wave : "square",
                 cut: num(d.cut, 200, 6000, 1500), q: num(d.q, 1, 20, 6), dec: num(d.dec, .05, .6, .22),
                 drive: num(d.drive, 0, 100, 0), sub: num(d.sub, 0, 100, 0), glide: num(d.glide, 10, 200, 50),
-                delay: num(d.delay, 0, 100, 15), dtime: DTIMES.indexOf(+d.dtime) >= 0 ? +d.dtime : .75,
+                delay: num(d.delay, 0, 100, 15), dtime: DTIMES.indexOf(toNum(d.dtime)) >= 0 ? toNum(d.dtime) : .75,
                 dfb: num(d.dfb, 0, 100, 35), rev: num(d.rev, 0, 100, 10), rsize: num(d.rsize, .5, 10, 2),
                 don: d.don !== false, ron: d.ron !== false };
     }
@@ -724,6 +746,8 @@
   }
   function tick() {
     var dur = 60 / S.bpm / 4;
+    // Timers were held up (long freeze): resume from the same step instead of playing every missed step at once.
+    if (nextT < ctx.currentTime - .2) nextT = ctx.currentTime + .05;
     while (nextT < ctx.currentTime + .15) {
       // The loop start is a bar start (16 steps) or a bar or half bar (8 steps).
       // Anything else: the loop restarted mid-bar, so the bar restarts with it.
@@ -1081,11 +1105,11 @@
       if (id === "style") {
         var stl = STYLES[getR("style")], sc = stl.scale;
         if (sc && !LOCK.notes) $("scale").value = sc;
-        if (!LOCK.rhythm) { $("bpm").value = Math.round((stl.bpm[0] + stl.bpm[1]) / 2); S.dens = stl.dens; }
+        if (!LOCK.rhythm) { if (!LOCK.bpm) $("bpm").value = Math.round((stl.bpm[0] + stl.bpm[1]) / 2); S.dens = stl.dens; }
         readControls();
         if (!LOCK.sound) setSound(styleSound(stl));
         var before = snap();
-        var kept = LOCK.sound ? " Sound kept." : "";
+        var kept = (LOCK.bpm && !LOCK.rhythm ? " Tempo kept." : "") + (LOCK.sound ? " Sound kept." : "");
         if (generate()) { markChanged(before); status("Style " + stl.label + ": " + newWhat() + "." + kept); }
         else status("Style " + stl.label + ". Rhythm and notes are locked: the steps stay as they are." + kept);
       } else {
@@ -1128,12 +1152,12 @@
       if (!LOCK.oct) setR("oct", rnd([1, 2, 2]));
     }
     if (!LOCK.rhythm) {
-      setR("n", rnd([16, 16, 8]));
+      if (!LOCK.steps) setR("n", rnd([16, 16, 8]));
       // Density: the style's own, give or take 8.
       S.dens = Math.min(90, Math.max(20, st.dens + Math.round(Math.random() * 16 - 8)));
       setR("rep", Math.random() < .7 ? 1 : 0);
       $("swing").value = rnd([0, 0, 0, 10, 20]);
-      $("bpm").value = st.bpm[0] + Math.floor(Math.random() * (st.bpm[1] - st.bpm[0] + 1));
+      if (!LOCK.bpm) $("bpm").value = st.bpm[0] + Math.floor(Math.random() * (st.bpm[1] - st.bpm[0] + 1));
     }
     var sd = styleSound(st);
     sd.cut = Math.min(6000, Math.max(200, Math.round(sd.cut * (.7 + Math.random() * .7))));
@@ -1150,7 +1174,7 @@
     if (done) markChanged(before);
     render();
     if (!done) { status("Rhythm and notes are locked: " + (LOCK.sound ? "nothing changed." : "only the sound changed.")); return; }
-    status("New bassline: " + st.label + ", " + NAMES[S.root] + " " + SCALES[S.scale].label.toLowerCase() + ", " + S.n + " steps, " + S.bpm + " bpm." + (genInfo === "silent" ? " No step plays: the rhythm is locked." : "") + (LOCK.oct && !LOCK.notes ? " Octave kept." : "") + (LOCK.sound ? " Sound kept." : ""));
+    status("New bassline: " + st.label + ", " + NAMES[S.root] + " " + SCALES[S.scale].label.toLowerCase() + ", " + S.n + " steps, " + S.bpm + " bpm." + (genInfo === "silent" ? " No step plays: the rhythm is locked." : "") + (LOCK.oct && !LOCK.notes ? " Octave kept." : "") + (LOCK.steps && !LOCK.rhythm ? " Steps kept." : "") + (LOCK.bpm && !LOCK.rhythm ? " Tempo kept." : "") + (LOCK.sound ? " Sound kept." : ""));
   }));
   $("mut").addEventListener("click", undoable("Vary steps", function () {
     readControls();
@@ -1165,7 +1189,7 @@
     S.steps = blank(); changed = []; render(); status("Sequence cleared.");
   }));
   // Lock keys. Style and Sound have two keys each, always in sync.
-  var LOCK_KEYS = { rhythm: ["lock-rhythm"], notes: ["lock-notes"], sound: ["lock-sound", "soundlock"], style: ["lock-style", "stylelock"], oct: ["octlock"] };
+  var LOCK_KEYS = { rhythm: ["lock-rhythm"], notes: ["lock-notes"], sound: ["lock-sound", "soundlock"], style: ["lock-style", "stylelock"], oct: ["octlock"], steps: ["nlock"], bpm: ["bpmlock"] };
   var styleInputs = $("style").querySelectorAll("input");
   function showLocks() {
     function press(id, on) { $(id).setAttribute("aria-pressed", on ? "true" : "false"); }
@@ -1219,8 +1243,13 @@
   function saveIdea() {
     readControls();
     var label = STYLES[S.style].label + ", " + NAMES[S.root] + " " + SCALES[S.scale].label.toLowerCase() + ", " + S.n + " steps, " + S.bpm + " bpm";
-    saved.unshift({ label: label, state: stateNow() });
-    saved = saved.slice(0, 30); persist(); savedList(true); status("Idea saved.");
+    var idea = { label: label, state: stateNow() };
+    saved.unshift(idea);
+    saved = saved.slice(0, MAX_IDEAS);
+    var kept = persist();
+    if (!kept) pending = [idea].concat(pending).slice(0, MAX_IDEAS);
+    savedList(true);
+    status(kept ? "Idea saved." : "Idea kept for this visit only: this browser does not let the page store it.");
   }
   // Open the list so people see where the idea went.
   $("keep").addEventListener("click", function () { saveIdea(); $("ideas").open = true; });
@@ -1359,10 +1388,14 @@
   }
   function u32(n) { return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]; }
   function chunk(id, data) { return [id.charCodeAt(0), id.charCodeAt(1), id.charCodeAt(2), id.charCodeAt(3)].concat(u32(data.length), data); }
+  // Track name: printable ASCII only, length as a VLQ like any meta event.
   function nameEv(text) {
     var bytes = [];
-    for (var i = 0; i < text.length; i++) bytes.push(text.charCodeAt(i) & 127);
-    return { t: 0, o: 0, b: [0xFF, 0x03, bytes.length].concat(bytes) };
+    for (var i = 0; i < text.length && bytes.length < 64; i++) {
+      var c = text.charCodeAt(i);
+      if (c >= 32 && c < 127) bytes.push(c);
+    }
+    return { t: 0, o: 0, b: [0xFF, 0x03].concat(vlq(bytes.length), bytes) };
   }
   function buildMidi() {
     var n = S.n, bars = +$("midibars").value, STEP = 120, steps = bars * 16, total = steps * STEP;
@@ -1399,6 +1432,11 @@
         var dur = Math.max(6, Math.round(STEP * gateRaw(S.steps[j % n])));
         if (h) dur = Math.max(6, Math.round(dur * (1 + jit() * h * .25)));
         end = T[j] + dur;
+      }
+      // Swing, humanize or a long gate can reach the next note of the same pitch: end before it,
+      // or the DAW pairs the Note Offs with the wrong Note Ons.
+      for (var q = j + 1; q < steps; q++) {
+        if (S.steps[q % n].on && S.steps[q % n].m === s.m) { end = Math.min(end, T[q]); break; }
       }
       note(bass, 0, s.m, T[k], end - T[k], vel);
     }
@@ -1730,12 +1768,25 @@
   $("saved").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     if (b.dataset.del != null) {
-      saved.splice(+b.dataset.del, 1); persist(); savedList();
+      var gone = saved.splice(+b.dataset.del, 1)[0];
+      pending = pending.filter(function (x) { return x !== gone; });
+      persist(); savedList();
       // Move the focus after deleting a row.
       (saved.length ? $("ideas").querySelector("summary") : $("keep")).focus();
       return;
     }
-    if (b.dataset.load != null) applySaved(saved[+b.dataset.load]);
+    if (b.dataset.load != null && saved[+b.dataset.load]) applySaved(saved[+b.dataset.load]);
+  });
+  // Another tab saved or deleted an idea: show the same list here, so a save in this tab keeps it.
+  window.addEventListener("storage", function (e) {
+    if (e.key !== "bassassembly-ideas" && e.key !== null) return;
+    // Take the stored list as it is (other tabs' deletions included), plus only the ideas this tab could not store.
+    saved = pending.concat(readSaved()).slice(0, MAX_IDEAS);
+    if (pending.length) persist();
+    // The rows moved: put the focus on the list, not on whatever row now has the same index.
+    var inList = $("saved").contains(document.activeElement);
+    savedList();
+    if (inList) (saved.length ? $("ideas").querySelector("summary") : $("keep")).focus();
   });
 
   // Step pages on phones: steps 1-8 or 9-16.

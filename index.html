@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <!-- Security: load files from this site only, connect nowhere. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src blob:; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; media-src blob:; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bass Assembly | Free Bassline Generator and Step Sequencer</title>
 <meta name="description" content="Bass Assembly is a free bassline generator and step sequencer, with no AI. Create acid, EBM, industrial and dark wave basslines in your browser and export MIDI.">
 <meta name="theme-color" content="#dedad9">
+<script src="frame.js"></script>
+<script src="theme.js"></script>
 <link rel="canonical" href="https://bassassembly.app/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -86,7 +89,7 @@
       "name": "How do the locks work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Each lock tells Generate bassline what to keep. Rhythm keeps which steps play, the accents, ties, velocity, gate, tempo, swing, step count and Half loop. Notes keeps the note, scale, octave and pitches. Sound keeps the Sound panel settings, and Style keeps the style. The padlock next to Octave keeps only the octave. Lock the rhythm you like and generate again to hear new notes on it, or lock the notes and try new rhythms. Rhythm and Notes together keep the whole sequence: Lock sequence, under the steps, locks both, so you can change the style or the sound."
+        "text": "Each lock tells Generate bassline what to keep. Rhythm keeps which steps play, the accents, ties, velocity, gate, tempo, swing, step count and Half loop. Notes keeps the note, scale, octave and pitches. Sound keeps the Sound panel settings, and Style keeps the style. The padlocks next to Octave and Steps keep only the octave or the step count, and the Lock key in Tempo keeps only the tempo. Lock the rhythm you like and generate again to hear new notes on it, or lock the notes and try new rhythms. Rhythm and Notes together keep the whole sequence: Lock sequence, under the steps, locks both, so you can change the style or the sound."
       }
     },
     {
@@ -126,7 +129,7 @@
       "name": "Does Bass Assembly track me?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. There are no cookies, no analytics, no ads and no trackers, and the page loads nothing from other sites: even the fonts are hosted here. The basslines, the sound and the MIDI files are made in your browser, nothing is sent to a server. Your saved ideas are kept in your browser storage and never leave your device. Like any website, the web host may keep standard technical logs, such as IP addresses, for security. As the code is open source, you can also download it from GitHub and run Bass Assembly on your own computer: https://github.com/chrislpdls/bass-assembly"
+        "text": "No. There are no cookies, no analytics, no ads and no trackers, and the page loads nothing from other sites: even the fonts are hosted here. The basslines, the sound and the MIDI files are made in your browser, nothing is sent to a server. Your saved ideas and your theme choice are kept in your browser storage and never leave your device. Like any website, the web host may keep standard technical logs, such as IP addresses, for security. As the code is open source, you can also download it from GitHub and run Bass Assembly on your own computer: https://github.com/chrislpdls/bass-assembly"
       }
     },
     {
@@ -150,7 +153,7 @@
       "name": "Can I design a theme for Bass Assembly?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Bass Assembly has one theme for now, ABS, and more are coming. If you know Figma and want to make one, write to hello@bassassembly.app: I will send you the Figma file with the components and colors. Design the theme you like. I choose the themes that go on the site, and each one is credited with the name of its designer."
+        "text": "Yes. Bass Assembly has two themes, ABS (light) and VOID#000 (dark), and more can come. If you know Figma and want to make one, write to hello@bassassembly.app: I will send you the Figma file with the components and colors. Design the theme you like. I choose the themes that go on the site, and each one is credited with the name of its designer."
       }
     },
     {
@@ -175,8 +178,7 @@
       <div class="top">
         <!-- Top row: Theme switch on the left, keys on the right. -->
         <div class="hrow">
-        <!-- Theme switch: only ABS exists for now, so it is a label, not a control. -->
-        <div class="theme"><span class="sr">Theme: ABS. More themes are coming soon.</span><span class="tl" aria-hidden="true">Theme</span><svg aria-hidden="true" focusable="false" width="23" height="30" viewBox="0 0 23 30" fill="none"><path d="M0 14.975h8.375M8.375 6.6v16.75M8 6.975h8M8 22.975h8" stroke="currentColor" stroke-width=".75"/><circle class="on" cx="20" cy="7" r="2.5"/><circle cx="20" cy="23" r="2.125" stroke="currentColor" stroke-width=".75"/></svg><span class="tn" aria-hidden="true"><span class="on">ABS</span><span>Coming soon</span></span><div class="info themeinfo"><button class="infotag" type="button" aria-expanded="false" aria-controls="info-theme" aria-describedby="info-theme-text" aria-label="Info: design a theme">i</button><div class="bubble" id="info-theme" hidden><p id="info-theme-text">If you know Figma and want to design a theme, write to <a href="mailto:hello@bassassembly.app">hello@bassassembly.app</a>. I will send you the Figma file. Make the theme you like: the ones I choose go on the site, with your name in the credits.</p></div></div></div>
+        <div class="theme"><span class="tl" id="theme-l">Theme</span><div class="info themeinfo"><button class="infotag" type="button" aria-expanded="false" aria-controls="info-theme" aria-describedby="info-theme-text" aria-label="Info: design a theme">i</button><div class="bubble" id="info-theme" hidden><p id="info-theme-text">If you know Figma and want to design a theme, write to <a href="mailto:hello@bassassembly.app">hello@bassassembly.app</a>. I will send you the Figma file. Make the theme you like: the ones I choose go on the site, with your name in the credits.</p></div></div><svg aria-hidden="true" focusable="false" width="23" height="30" viewBox="0 0 23 30" fill="none"><path d="M0 14.975h8.375M8.375 6.6v16.75M8 6.975h8M8 22.975h8" stroke="currentColor" stroke-width=".75"/><circle class="d0" cx="20" cy="7" r="2.125"/><circle class="d1" cx="20" cy="23" r="2.125"/></svg><span class="tn" id="themesw" role="radiogroup" aria-labelledby="theme-l" translate="no"><label><input type="radio" name="theme" value="abs" checked>ABS</label><label><input type="radio" name="theme" value="void">VOID#000</label></span></div>
         <div class="acts">
           <a class="key" href="#about">About</a>
           <a class="key" href="https://github.com/chrislpdls/bass-assembly" rel="noopener" title="Source code on GitHub"><span class="sr">Source code on GitHub</span><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
@@ -268,10 +270,13 @@
           <div class="group gloop" role="group" aria-labelledby="g-loop">
             <span class="tag" id="g-loop" translate="no">Loop</span>
             <div class="ctrls">
-              <div class="slide" id="n" role="radiogroup" aria-labelledby="n-l" style="--n: 2">
-                <label class="opt"><input type="radio" name="n" value="8"><span>8</span><i></i></label>
-                <label class="opt"><input type="radio" name="n" value="16" checked><span>16</span><i></i></label>
-                <span class="slot" aria-hidden="true"><span class="thumb"></span></span><span class="sname" id="n-l" translate="no">Steps</span>
+              <div class="octbox stepbox">
+                <div class="slide" id="n" role="radiogroup" aria-labelledby="n-l" style="--n: 2">
+                  <label class="opt"><input type="radio" name="n" value="8"><span>8</span><i></i></label>
+                  <label class="opt"><input type="radio" name="n" value="16" checked><span>16</span><i></i></label>
+                  <span class="slot" aria-hidden="true"><span class="thumb"></span></span><span class="sname" id="n-l" translate="no">Steps</span>
+                </div>
+                <button class="key key-lock" id="nlock" type="button" aria-pressed="false" aria-label="Lock the step count" title="Lock the step count: Generate bassline keeps 8 or 16 steps"><svg class="padlock" aria-hidden="true" focusable="false" viewBox="0 0 9 12" width="9" height="12" fill="none" stroke="currentColor" stroke-width="1.125"><rect x=".5625" y="5.8125" width="7.875" height="5.625"/><path class="open" d="M2.25 3.525v-1.5c0-2.7 4.5-2.7 4.5 0v1.5" stroke-linecap="square"/><path class="shut" d="M2.25 5.25V3.335c0-3.447 4.5-3.447 4.5 0V5.25" stroke-linecap="square"/></svg></button>
               </div>
               <div class="slide" id="rep" role="radiogroup" aria-labelledby="rep-l" style="--n: 2" title="Repeat the first half, with a variation">
                 <label class="opt"><input type="radio" name="rep" value="0"><span translate="no">Off</span><i></i></label>
@@ -291,7 +296,7 @@
               <div class="dial"><input type="range" id="bpm" min="60" max="170" value="100"></div>
               <output class="val" id="bpmv" for="bpm" translate="no"></output>
             </div>
-            <!-- Tap tempo and metronome. -->
+            <!-- Tap tempo, metronome and the tempo lock. -->
             <div class="tempokeys" role="group" aria-label="Tempo keys">
               <div class="tk">
                 <button class="key key-tk" id="tap" type="button" title="Tap at least twice to set the tempo"><span class="dot" aria-hidden="true"></span><span translate="no">Tap</span></button>
@@ -300,6 +305,10 @@
               <div class="tk">
                 <button class="key key-tk" id="metro" type="button" aria-pressed="false" aria-label="Metronome" title="Metronome while playing: a high click on the first beat of each bar, a lower one on the others"><span class="dot" aria-hidden="true"></span><svg aria-hidden="true" focusable="false" width="16" height="18" viewBox="0 0 16 18" fill="none"><path d="M5.5 1.5h5L14 16.5H2L5.5 1.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 13l4-9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="13" r="1.2" fill="currentColor"/></svg></button>
                 <span class="tklbl" aria-hidden="true" translate="no">Metronome</span>
+              </div>
+              <div class="tk">
+                <button class="key key-tk tlock" id="bpmlock" type="button" aria-pressed="false" aria-label="Lock the tempo" title="Lock the tempo: Generate bassline keeps it"><svg class="padlock" aria-hidden="true" focusable="false" viewBox="0 0 9 12" width="12.6" height="16.8" fill="none" stroke="currentColor" stroke-width="1.125"><rect x=".5625" y="5.8125" width="7.875" height="5.625"/><path class="open" d="M2.25 3.525v-1.5c0-2.7 4.5-2.7 4.5 0v1.5" stroke-linecap="square"/><path class="shut" d="M2.25 5.25V3.335c0-3.447 4.5-3.447 4.5 0V5.25" stroke-linecap="square"/></svg></button>
+                <span class="tklbl" aria-hidden="true" translate="no">Lock</span>
               </div>
             </div>
           </div>
@@ -575,7 +584,7 @@
       <h3>What you can do</h3>
       <ul role="list">
         <li>Generate, randomize or gently vary a bassline, and save the ideas you like.</li>
-        <li>Lock the rhythm, the notes, the style, the octave or the sound, and undo changes to the pattern.</li>
+        <li>Lock the rhythm, the notes, the style, the octave, the step count, the tempo or the sound, and undo changes to the pattern.</li>
         <li>Listen in the browser with an adjustable synth: wave, filter, drive, sub, glide, delay and reverb.</li>
         <li>Tap the tempo, turn on the metronome, add swing and humanize for a less rigid feel.</li>
         <li>Export a MIDI file or a .wav loop, or copy the notes to reproduce them on your own gear.</li>
@@ -597,7 +606,7 @@
       </details>
       <details>
         <summary>How do the locks work?</summary>
-        <p>Each lock tells Generate bassline what to keep. Rhythm keeps which steps play, the accents, ties, velocity, gate, tempo, swing, step count and Half loop. Notes keeps the note, scale, octave and pitches. Sound keeps the Sound panel settings, and Style keeps the style. The padlock next to Octave keeps only the octave. Lock the rhythm you like and generate again to hear new notes on it, or lock the notes and try new rhythms. Rhythm and Notes together keep the whole sequence: Lock sequence, under the steps, locks both, so you can change the style or the sound.</p>
+        <p>Each lock tells Generate bassline what to keep. Rhythm keeps which steps play, the accents, ties, velocity, gate, tempo, swing, step count and Half loop. Notes keeps the note, scale, octave and pitches. Sound keeps the Sound panel settings, and Style keeps the style. The padlocks next to Octave and Steps keep only the octave or the step count, and the Lock key in Tempo keeps only the tempo. Lock the rhythm you like and generate again to hear new notes on it, or lock the notes and try new rhythms. Rhythm and Notes together keep the whole sequence: Lock sequence, under the steps, locks both, so you can change the style or the sound.</p>
       </details>
       <details>
         <summary>Can I export the bassline as a MIDI file?</summary>
@@ -617,7 +626,7 @@
       </details>
       <details>
         <summary>Does Bass Assembly track me?</summary>
-        <p>No. There are no cookies, no analytics, no ads and no trackers, and the page loads nothing from other sites: even the fonts are hosted here. The basslines, the sound and the MIDI files are made in your browser, nothing is sent to a server. Your saved ideas are kept in your browser storage and never leave your device. Like any website, the web host may keep standard technical logs, such as IP addresses, for security. As the code is open source, you can also <a href="https://github.com/chrislpdls/bass-assembly" rel="noopener">download it from GitHub</a> and run Bass Assembly on your own computer.</p>
+        <p>No. There are no cookies, no analytics, no ads and no trackers, and the page loads nothing from other sites: even the fonts are hosted here. The basslines, the sound and the MIDI files are made in your browser, nothing is sent to a server. Your saved ideas and your theme choice are kept in your browser storage and never leave your device. Like any website, the web host may keep standard technical logs, such as IP addresses, for security. As the code is open source, you can also <a href="https://github.com/chrislpdls/bass-assembly" rel="noopener">download it from GitHub</a> and run Bass Assembly on your own computer.</p>
       </details>
       <details>
         <summary>Does Bass Assembly work on a phone?</summary>
@@ -629,7 +638,7 @@
       </details>
       <details>
         <summary>Can I design a theme for Bass Assembly?</summary>
-        <p>Yes. Bass Assembly has one theme for now, ABS, and more are coming. If you know Figma and want to make one, write to <a href="mailto:hello@bassassembly.app">hello@bassassembly.app</a>: I will send you the Figma file with the components and colors. Design the theme you like. I choose the themes that go on the site, and each one is credited with the name of its designer.</p>
+        <p>Yes. Bass Assembly has two themes, ABS (light) and VOID#000 (dark), and more can come. If you know Figma and want to make one, write to <a href="mailto:hello@bassassembly.app">hello@bassassembly.app</a>: I will send you the Figma file with the components and colors. Design the theme you like. I choose the themes that go on the site, and each one is credited with the name of its designer.</p>
       </details>
       <details>
         <summary>How can I contact you or report a bug?</summary>
@@ -641,7 +650,7 @@
   </section>
   </main>
   <footer>
-    <p>Bass Assembly is free and open source, made by <a href="https://notimenolife.lpdls.com/" rel="noopener">LPDLS (Chris Bonnet)</a> under the <a href="LICENSE">MIT license</a>. Design inspired by hardware mixers and Dieter Rams's work for Braun. Beta version, <time datetime="2026-11">November 2026</time>.</p>
+    <p>Bass Assembly is free and open source, made by <a href="https://notimenolife.lpdls.com/" rel="noopener">LPDLS (Chris Bonnet)</a> under the <a href="LICENSE">MIT license</a>. Design inspired by hardware mixers and Dieter Rams's work for Braun. Beta version 2.2, <time datetime="2026-12">December 2026</time>.</p>
     <p class="legal">Legal notice: published by Chris Bonnet (LPDLS), EI. Contact: <a href="mailto:hello@bassassembly.app">hello@bassassembly.app</a>. Hosted by GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
   </footer>
 </div>

@@ -28,3 +28,5 @@ npm-debug.log*
 
 # Local test exports
 *.mid
+*.wav
+bassassembly-*.txt
