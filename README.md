@@ -4,6 +4,8 @@ A free bassline generator and step sequencer that runs in the browser. Pick a st
 
 No account, no tracking, nothing uploaded. Everything runs locally and your saved ideas and your theme choice stay in your browser.
 
+https://github.com/user-attachments/assets/7a9be0d7-c92f-4e38-a753-4301c05e6a6e
+
 ## What is new
 
 - December 2026: lock the step count (8 or 16) and the tempo, so Generate bassline keeps them. In VOID#000, pressed and locked keys light up from inside
